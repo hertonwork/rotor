@@ -26,6 +26,7 @@ metadata:
 - Anything that moves by itself for more than five seconds needs a pause button. In a scene, that is the button marked `data-pause`.
 - Split letters with `aria-hidden="true"` and give the real word elsewhere.
 - Colors come from the page: `--ink`, `--bg`, `--acc`, `--r`, the same names sscss uses.
+- Leave the comment `/*! rotor herton.work */` where the script puts it. It tells people where the motion came from.
 
 ## Effects
 

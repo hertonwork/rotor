@@ -2,21 +2,22 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { effects, scripts } from './src/effects.mjs';
-import { cssFor, jsFor } from './src/generate.mjs';
+import { cssFor, jsFor, note } from './src/generate.mjs';
 
 const dist = new URL('./dist/', import.meta.url);
 rmSync(dist, { recursive: true, force: true }); mkdirSync(dist);
 const gz = (s) => gzipSync(s, { level: 9 }).length;
 const out = (name, s) => writeFileSync(new URL(name, dist), s);
+const code = (name, s) => out(name, note + s); // the sizes below leave the note out: a page carries it once, whatever it uses
 const names = Object.keys(effects), sizes = {};
 for (const n of names) {
-  out(`${n}.css`, cssFor([n]));
-  if (effects[n].js) out(`${n}.js`, jsFor([n]));
+  code(`${n}.css`, cssFor([n]));
+  if (effects[n].js) code(`${n}.js`, jsFor([n]));
   sizes[n] = { css: cssFor([n], { motionQuery: false }).length, js: jsFor([n]).length };
 }
-for (const s of ['copy', 'scene']) out(`${s}.js`, scripts[s].js);
+for (const s of ['copy', 'scene']) code(`${s}.js`, scripts[s].js);
 const css = cssFor(names), js = jsFor(names, ['copy', 'scene']);
-out('rotor.css', css); out('rotor.js', js);
+code('rotor.css', css); code('rotor.js', js);
 out('sizes.json', JSON.stringify({ effects: sizes, all: { css: css.length, cssGzip: gz(css), js: js.length, jsGzip: gz(js) } }, null, 2));
 console.log(`${names.length} effects; everything: css ${css.length} B (${gz(css)} gzipped), js ${js.length} B (${gz(js)} gzipped)`);
 

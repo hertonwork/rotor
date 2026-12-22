@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readdirSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { effects, scripts } from '../src/effects.mjs';
-import { cssFor, effectsIn, forPage, jsFor, write } from '../src/generate.mjs';
+import { cssFor, effectsIn, forPage, jsFor, note, write } from '../src/generate.mjs';
 
 const page = (body) => `<!DOCTYPE html><html><head><title>t</title></head><body>${body}</body></html>`;
 
@@ -52,8 +52,15 @@ test('write is repeatable', () => {
   const once = write(page('<ul class="ro-cascade"><li>a</li></ul>')).html;
   assert.equal(write(once).html, once);
 });
+test('a page says once where its motion came from, and a page without any says nothing', () => {
+  const count = (html) => html.split(note).length - 1, twice = (html) => write(write(html).html).html;
+  assert.equal(count(twice(page('<ul class="ro-cascade"><li>a</li></ul><b class="ro-spin"></b>'))), 1);
+  assert.equal(count(twice(page('<button data-copy="x">Copy</button>'))), 1, 'a script with no effect of its own');
+  assert.equal(count(twice(page('<p>plain</p>'))), 0);
+});
 test('an unknown effect is an error', () => assert.throws(() => cssFor(['ro-nope']), /no such effect/));
 test('dist has a file per effect', () => {
   const files = readdirSync(new URL('../dist/', import.meta.url));
   for (const n of Object.keys(effects)) assert.ok(files.includes(`${n}.css`), n);
+  for (const f of files.filter((f) => /\.(css|js)$/.test(f))) assert.ok(readFileSync(new URL(`../dist/${f}`, import.meta.url), 'utf8').startsWith(note), `${f} says where it came from`);
 });

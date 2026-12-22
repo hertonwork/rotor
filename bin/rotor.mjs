@@ -6,7 +6,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { effects } from '../src/effects.mjs';
-import { cssFor, jsFor, forPage, write } from '../src/generate.mjs';
+import { cssFor, jsFor, forPage, note, write } from '../src/generate.mjs';
 
 const args = process.argv.slice(2);
 const gz = (s) => gzipSync(s, { level: 9 }).length;
@@ -16,7 +16,7 @@ if (args.includes('--list')) {
 } else if (args.includes('--pick')) {
   const names = (args[args.indexOf('--pick') + 1] || '').split(',').filter(Boolean);
   const js = jsFor(names);
-  console.log(cssFor(names) + (js ? `\n\n${js}` : ''));
+  console.log(note + cssFor(names) + (js ? `\n\n${js}` : ''));
 } else if (!file) {
   console.error('usage: rotor page.html [--write] | --pick a,b | --list'); process.exit(2);
 } else if (args.includes('--write')) {
