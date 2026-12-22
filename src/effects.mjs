@@ -140,8 +140,9 @@ export const effects = {
 /** The scripts. `%Q` in `see` becomes the effects on this page that wait to be seen. */
 export const scripts = {
   see: {
+    // no height yet: the browser has not laid that part of the page out (content-visibility), so it waits as well
     doc: 'holds an effect until its element scrolls into view, then plays it once',
-    js: `matchMedia("(prefers-reduced-motion:reduce)").matches||(o=>{for(const e of document.querySelectorAll("%Q"))o.observe(e)})(new IntersectionObserver((r,o)=>{for(const{target:e,isIntersecting:v,boundingClientRect:b}of r)v?(e.classList.remove("ro-w"),o.unobserve(e)):b.top>0&&e.classList.add("ro-w")},{rootMargin:"0px 0px -24px"}))`,
+    js: `matchMedia("(prefers-reduced-motion:reduce)").matches||(o=>{for(const e of document.querySelectorAll("%Q"))o.observe(e)})(new IntersectionObserver((r,o)=>{for(const{target:e,isIntersecting:v,boundingClientRect:b}of r)v?(e.classList.remove("ro-w"),o.unobserve(e)):(b.top>0||!b.height)&&e.classList.add("ro-w")},{rootMargin:"0px 0px -24px"}))`,
   },
   copy: {
     doc: 'a button with data-copy copies its text (or, with data-from="#id", the text of that element) and turns ro-on for a moment',

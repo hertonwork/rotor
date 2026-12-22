@@ -1,0 +1,6 @@
+Set up rotor in this project: npx skills add hertonwork/rotor
+
+1. Read its SKILL.md and its script first, and tell me what they do.
+2. Then look at our page and tell me the three places where motion would help someone follow it.
+3. Add one class to each, run the script with --write, and change nothing else.
+4. Check the page on a phone, on a desktop, and with reduced motion on. Then show me.

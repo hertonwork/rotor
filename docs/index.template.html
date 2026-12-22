@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="{{wallLight}}" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="{{wallDark}}" media="(prefers-color-scheme:dark)">
+<title>rotor: motion, right on time</title>
+<meta name="description" content="rotor is {{N}} small animations for web pages, one class each. A page gets the CSS for the ones it uses and nothing else. Turn the hand of the clock and watch them.">
+<link rel="canonical" href="https://rotor.herton.work/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="rotor: motion, right on time">
+<meta property="og:description" content="{{N}} small animations for web pages, one class each. Turn the hand of the clock and watch them.">
+<meta property="og:url" content="https://rotor.herton.work/">
+<meta property="og:image" content="https://rotor.herton.work/docs/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"rotor","description":"Small animations for web pages, one class each. A page gets the CSS for the ones it uses.","codeRepository":"https://github.com/hertonwork/rotor","url":"https://rotor.herton.work/","programmingLanguage":"CSS","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Herton Fontineli","url":"https://herton.work/"}}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b5301b'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23fff' stroke='%2312383b' stroke-width='3'/%3E%3Cpath stroke='%230c2b2e' stroke-width='5' stroke-linecap='round' d='M32 32V17M32 32l9 7'/%3E%3C/svg%3E">
+<!-- One file, nothing else to fetch. The ro- classes are rotor, the other short ones are sscss: the build writes only the
+     rules this page uses, and this page happens to use every part rotor has. The first block of plain CSS is what the
+     pages of minim, sscss, rotor and solos share (docs/house.mjs), the second is this page's own. -->
+<!--sscss-->
+<style>
+{{house}}
+</style>
+<style>
+h1{line-height:.92}
+/* the clock and the bakery */
+.shopfloor{display:grid;gap:clamp(20px,3vw,44px);align-items:start}
+.case{position:relative;width:min(100%,400px);margin:0 auto}.big{display:block;width:100%;height:auto;overflow:visible}
+/* the part people hold: a plain circle over the drawing, because touch-action does not reach inside an svg */
+#face{position:absolute;top:0;left:11.1%;width:77.8%;aspect-ratio:1;margin-top:6.5%;border-radius:50%;cursor:grab;touch-action:none}#face:active{cursor:grabbing}.shopfloor:has(#time:focus-visible) #face{outline:3px solid var(--key);outline-offset:3px}
+#hand{transform-origin:100px 63px}.big text{font:800 6.4px ui-sans-serif,system-ui,sans-serif;fill:#0c2b2e;text-anchor:middle;dominant-baseline:central;user-select:none}.big #now{font-size:8.4px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.shop{position:relative;background:#fffdf7;color:#0c2b2e;color-scheme:light;border-radius:6px;box-shadow:12px 14px 0 var(--wall2);padding:clamp(18px,2.6vw,36px);display:grid;gap:1.4rem 2.4rem;--acc:#b5301b}
+.shop .lit{outline:3px dashed #b5301b;outline-offset:6px;border-radius:2px}
+.s-h{font-size:clamp(2.6rem,5.6vw,4.4rem);font-weight:800;letter-spacing:-.05em;line-height:.95}
+.s-type{font-size:1rem;font-weight:600;line-height:1.5}
+.s-list li{display:flex;justify-content:space-between;padding:.5rem 0;border-top:2px solid #0c2b2e;font-weight:600}
+.s-loaf{position:relative;width:min(100%,250px);margin:auto}.s-loaf svg{display:block;width:100%;overflow:visible}.s-loaf .ro-draw>path{fill:none;stroke:#0f5a5e;stroke-width:5;stroke-linecap:round}
+.s-tag{position:absolute;right:-6px;top:8px;display:grid;place-items:center;width:66px;height:66px;border-radius:50%;background:#f2b430;font-size:1.02rem;rotate:8deg}
+.s-oven{height:14px;border-radius:7px;background:#e8dfc8;overflow:hidden}.s-oven b{display:block;height:100%;background:#b5301b;border-radius:7px}
+.s-bars{display:flex;align-items:end;gap:7px;height:62px}.s-bars i{flex:1;background:#0f5a5e}
+/* the timetable: when each of them starts and stops, read from the browser */
+.times{background:#0a2023;color:#fbf0d0;border-radius:6px;padding:1rem clamp(14px,2vw,24px) 1.1rem;--name:6.4rem}
+.times input{display:block;width:calc(100% - var(--name) + 16px);margin:0 0 .3rem calc(var(--name) - 8px);height:32px;accent-color:#f2b430;cursor:pointer}
+#rows{position:relative;min-height:226px}#rows::after{content:"";position:absolute;top:0;bottom:0;left:calc(var(--name) + (100% - var(--name))*var(--t,1));width:2px;background:#f2b430}
+#rows li{display:grid;grid-template-columns:var(--name) 1fr;align-items:center;min-height:28px;font-size:.86rem;cursor:default}#rows li.on code{color:#f2b430}#rows span{display:grid;gap:2px}#rows i{display:block;height:4px;border-radius:2px;background:#7fa39c}#rows li.on i{background:#f2b430}
+@media(min-width:1024px){.shopfloor{grid-template-columns:minmax(0,5fr) minmax(0,8fr)}.shop{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.case{width:min(100%,430px)}.clock{height:0;min-height:100%;overflow:clip;overflow-clip-margin:40px}.clock{overflow-y:clip;overflow-x:visible}}
+@media(max-width:1023px){.case{width:min(74vw,320px)}.clock{height:min(84vw,364px);overflow:hidden}}
+/* the drawer */
+.drawer{content-visibility:auto;contain-intrinsic-block-size:auto 1820px;--w1:#a8652f;--w2:#8a4f24;--w3:#623515;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;padding:12px;background:var(--w2);border-radius:8px;box-shadow:0 0 0 5px var(--w3),14px 16px 0 5px var(--sf2)}
+.cell{position:relative;display:flex;flex-direction:column;min-width:0;background:#fff6dc;color:#2a1a10;border-radius:3px;box-shadow:inset 0 5px 0 #0002;color-scheme:light;--ink:#2a1a10;--bg:#fff;--acc:#0f5a5e;--r:8px}
+.cell.name{background:none;box-shadow:none;color:#fff6dc;justify-content:flex-end;padding:1rem}.cell.name h3{font-size:1.5rem;line-height:1.08;text-wrap:balance}
+.cell:has(.take :checked){background:#f2b430}
+.demo{height:138px;display:grid;place-items:center;overflow:clip;padding:0 14px;font-weight:700}
+.play{position:absolute;inset:0 0 auto;height:138px;width:100%;border-radius:3px}
+.take{display:flex;gap:.6rem;align-items:center;min-height:44px;padding:0 .9rem;font-weight:700;cursor:pointer}.take input{width:20px;height:20px;margin:0;accent-color:#b5301b}.take span{margin-left:auto;font-weight:500;font-size:.88rem}
+.cell p.what{padding:0 .9rem 1rem;font-size:.92rem;line-height:1.35}
+.all{background:none;color:#fff6dc;box-shadow:none;justify-content:center;gap:.8rem;padding:1rem}
+.d-h{font-size:1.9rem;letter-spacing:-.04em;line-height:1.05}.d-big{font-size:3.7rem;line-height:1;letter-spacing:-.05em;font-weight:800}.d-type{font-size:1.02rem}
+.d-note,.d-page{width:120px;background:#fff;padding:14px;border-radius:4px;box-shadow:4px 5px 0 #0002}.d-note i,.d-page i{display:block;height:7px;margin:6px 0;background:#0f5a5e;border-radius:3px}.d-note i:first-child,.d-page i:first-child{width:60%;height:12px;background:#b5301b}
+.d-page{width:150px;padding:18px}.d-list{width:150px}.d-list li{height:14px;margin:7px 0;border-radius:3px;background:#0f5a5e}.d-list li:nth-child(even){background:#b5301b}
+.d-bag{position:relative;width:96px;height:78px;background:#c98a2e;border-radius:4px 4px 10px 10px}.d-tag{position:absolute;right:-20px;top:-18px;padding:.4rem .7rem;border-radius:99px;background:#b5301b;color:#fff;font-size:.95rem}
+.d-bars{display:flex;align-items:end;gap:9px;height:92px}.d-bars i{width:19px;background:#0f5a5e}.d-line{width:170px;height:80px;overflow:visible}.d-line path{fill:none;stroke:#b5301b;stroke-width:6;stroke-linecap:round}
+.d-track{width:170px;height:20px;border-radius:10px;background:#e8d9b4;overflow:hidden}.d-track b{display:block;height:100%;background:#0f5a5e}
+.demo:has(.ro-flood){padding:0}.demo .d-flood{width:100%;height:138px;display:grid;place-items:center;font-size:1.3rem;view-timeline:none;animation:ro-flood-ink 1.6s linear both}.demo .d-flood::before{position:absolute;inset:0;height:100%;margin:0;animation:ro-flood 6s linear both}.demo .d-page{animation:ro-tilt 1.2s cubic-bezier(.2,.8,.2,1) both}
+.d-nav{position:relative!important;display:flex;gap:1rem;width:min(100%,210px);padding:.7rem .9rem;border-radius:6px;font-size:.95rem;z-index:0!important}.d-nav span{font-weight:500}.d-nav.night{--ro-nav:#0a2023;--ro-nav-ink:#fbf0d0}
+.d-tabs{display:flex;padding:5px;border-radius:12px;background:#e8d9b4;font-size:.95rem;--ro-pill:#fff}.d-tabs label{padding:.45rem .8rem}.d-tabs input{position:absolute;opacity:0}
+.d-wipe{display:grid;width:min(100%,180px);height:86px;border-radius:6px;overflow:hidden;font-size:1.15rem}.d-wipe>*{display:grid;place-items:center;background:#f2b430}.d-wipe>:last-child{background:#0c2b2e;color:#fff}.d-wipe>[hidden]{display:none}
+.d-swap{font-size:1.5rem;text-align:center}.d-swap b:first-child{color:#8b2110}.d-swap b:last-child{color:#0f5a5e}
+.d-peg{align-self:start;width:88px}.d-peg svg{display:block;width:100%;overflow:visible}.d-btn{padding:.75rem 1.15rem;background:#0c2b2e;color:#fff;border-radius:8px}.d-link{font-size:1.15rem;padding-bottom:3px}
+.d-flip>*{display:grid;place-items:center;width:120px;height:84px;border-radius:6px;background:#b5301b;color:#fff;font-size:1.1rem}.d-flip>:last-child{background:#0f5a5e}.d-spin{font-size:2.8rem;color:#b5301b}.d-glow{width:44px}.d-glow svg{display:block;width:100%}
+.demo.dark{background:#0c2b2e;border-radius:3px 3px 0 0}
+.tally{transition:translate .35s,opacity .2s,visibility .35s;position:sticky;bottom:12px;z-index:3;display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:center;justify-content:space-between;margin-top:26px;padding:.8rem 1rem .8rem 1.2rem;background:#0c2b2e;color:#fff6dc;border-radius:10px;font-weight:600}.tally .get{background:#f2b430;color:#0c2b2e}.tally.none{visibility:hidden;opacity:0;translate:0 30px}
+.code{margin-top:18px;max-height:15rem;overflow:auto;padding:1.1rem 1.2rem;background:var(--sf);border-radius:10px;font-size:.84rem;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+/* a stopped clock */
+.stopped svg{display:block;height:clamp(340px,42vw,560px);margin:0 auto;overflow:visible}.stopped .cast{fill:#0a4447}
+.stopped .hh,.stopped .mm{transform-origin:100px 63px}
+.agent{background:var(--field);color:#fff;border-radius:18px;padding:clamp(20px,3vw,40px);box-shadow:14px 16px 0 var(--sf2)}.agent pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:clamp(.84rem,1.1vw,.98rem);line-height:1.65}.agent .get{background:#f2b430;color:#0c2b2e}
+.run{padding:1.1rem 0;border-top:2px solid var(--sf2)}.run pre{font-size:.95rem;font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(min-width:1024px){.half{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center}.half.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+@media(max-width:560px){.drawer{contain-intrinsic-block-size:auto 3650px;grid-template-columns:1fr 1fr;gap:9px;padding:9px}.cell.name{grid-column:1/-1;padding:1.2rem .4rem .3rem}.cell.name h3{font-size:1.3rem}.cell.all{grid-column:1/-1}.take{padding:0 .6rem;gap:.45rem;font-size:.86rem}.take span{display:none}.cell p.what{padding:0 .6rem .8rem;font-size:.85rem}.demo{padding:0 8px}.d-h{font-size:1.45rem}.d-line,.d-track{width:120px}.d-list{width:112px}.d-tabs{font-size:.8rem}.d-tabs label{padding:.4rem .5rem}.d-type{font-size:.84rem}.d-nav{gap:.6rem;font-size:.8rem}.times{--name:5.4rem}#rows li{font-size:.76rem}}
+{{still}}.still .back{animation:none!important}
+</style>
+</head>
+<body>
+{{symbols}}
+{{rail}}
+<main>
+
+<section class="wall oh" id="top">
+<div class="wrap mx gr g6 head pt7 pb6">
+<h1 class="ro-words"><span>Motion,</span> <span>right</span> <span>on</span> <span>time.</span></h1>
+<div class="sy5"><p class="lead">rotor is {{N}} small animations for web pages, one class each. Put a class on your HTML, run one command, and the page gets the CSS for what it uses. Below is a clock. Take it by the hand.</p>
+{{install}}
+<p><a href="#drawer" class="sb">Or pick the parts yourself.</a></p></div>
+</div>
+<div class="wrap mx shopfloor" id="clock">
+<div class="clock"><div class="case">{{clock}}<div id="face"></div></div></div>
+<div class="gr g5 pb8">
+<div class="shop" id="stage" role="img" aria-label="A small page for a bakery. Its parts arrive as you turn the hand of the clock.">
+<div class="fc jb g5">
+<p class="s-h ro-words" data-at="1"><span>Hot</span> <span>bread</span> <span>at</span> <span>six.</span></p>
+<div><code class="s-type ro-type" data-at="1" style="--n:16">open until eight</code>
+<ul class="s-list ro-cascade mt3" data-at="1"><li><span>French rolls</span><span>6:00</span></li><li><span>Cheese bread</span><span>7:30</span></li><li><span>Corn cake</span><span>15:00</span></li></ul></div>
+</div>
+<div class="fc jb g5">
+<div class="s-loaf"><svg viewBox="0 0 220 150" class="ro-draw" data-at="1"><g>{{loaf}}</g><path pathLength="1" d="M82 58c-12-12 12-20 0-34"/><path pathLength="1" d="M112 52c-12-12 12-20 0-34"/><path pathLength="1" d="M142 58c-12-12 12-20 0-34"/></svg><b class="s-tag ro-pop" data-at="1">Open</b></div>
+<div class="sy3"><p class="f jb sb"><span>Oven</span><span>220°</span></p><div class="s-oven"><b class="ro-fill" data-at="1" style="width:78%"></b></div>
+<div class="s-bars ro-bars" data-at="1"><i style="height:46%"></i><i style="height:58%"></i><i style="height:52%"></i><i style="height:70%"></i><i style="height:84%"></i><i style="height:100%"></i><i style="height:92%"></i></div></div>
+</div>
+</div>
+<div class="times"><input type="range" id="time" min="0" max="1500" value="1500" step="10" aria-label="Turn the hand"><ol id="rows"></ol></div>
+<div class="f fw ac g3"><button type="button" class="get r an-fx" id="play">Play it</button><button type="button" class="get r an-fx" id="slow">Play it slowly</button><p class="small" id="say" role="status">Seven classes on this little page. The bars show when each one starts and stops.</p></div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="drawer">
+<div class="wrap mx">
+<div class="gr g6 head pb8"><h2 class="ro-show">Open the back.</h2>
+<p class="lead">Every part there is, sorted by what it is for. Touch one to see it go. Tick the ones you want, and the code below is exactly theirs.</p></div>
+<ul class="drawer" id="parts">
+{{parts}}
+<li class="cell all"><button type="button" class="get r an-fx" id="every" style="background:#fff6dc;color:#2a1a10;justify-content:center">Take them all</button><span class="small ctr">{{allBytes}} bytes of CSS and script after gzip</span></li>
+</ul>
+<div class="tally none" id="bench"><span id="tally" role="status"></span><span class="f fw g2"><button type="button" class="get r an-fx" id="none">Put them back</button><button type="button" class="get r an-fx" id="copy" data-copy data-from="#code"><span class="ro-swap"><span>Copy the code</span><span>Copied</span></span></button></span></div>
+<pre class="code" id="code" tabindex="0" role="region" aria-label="The code for the parts you picked" hidden></pre>
+</div>
+</section>
+
+<section class="sec field stopped oh" id="stopped">
+<div class="wrap mx gr g8 half flip">
+<div class="sy5"><h2 class="ro-show">A stopped clock is right twice a day. A stopped page is right all day.</h2>
+<p class="lead">rotor starts from the finished page and only decides how things get there. With no script, on paper, or for someone who asked their device for less motion, everything is in its place. Stop this page and look for what is missing.</p>
+<p><button type="button" class="get r an-fx" id="stop" aria-pressed="false" style="background:#f2b430;color:#0c2b2e">Stop the clock</button></p>
+<p id="missing" role="status" class="lead b"></p></div>
+<div aria-hidden="true">{{tall}}</div>
+</div>
+</section>
+
+<section class="sec" id="use">
+<div class="wrap mx gr g8 half">
+<div class="sy5"><h2 class="ro-show">Wind it up.</h2>
+<ol class="mt6">
+<li class="run"><pre>&lt;ul class="ro-cascade"&gt;</pre><p class="small cm mt2">Put a class on the page you already have. It is finished before anything moves.</p></li>
+<li class="run"><pre>node rotor.mjs page.html --write</pre><p class="small cm mt2">It reads the page and writes one style tag, and one short script if a part needs it. The file comes with <a href="https://github.com/hertonwork/rotor/tree/main/skills/rotor/scripts">the skill</a>.</p></li>
+<li class="run"><p class="b">That is all of it.</p><p class="small cm mt2">Nothing to import, nothing to start. Run it again when the page changes.</p></li>
+</ol></div>
+<div class="agent"><pre id="prompt">{{prompt}}</pre><button type="button" class="get r mt5 an-fx" data-copy data-from="#prompt"><span class="ro-swap"><span>Copy the prompt</span><span>Copied</span></span></button></div>
+</div>
+</section>
+</main>
+{{foot}}
+<script>{{page}}</script>
+</body>
+</html>

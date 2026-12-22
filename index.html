@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5ab90" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#3d1f1c" media="(prefers-color-scheme:dark)">
+<title>rotor: motion, right on time</title>
+<meta name="description" content="rotor is 21 small animations for web pages, one class each. A page gets the CSS for the ones it uses and nothing else. Turn the hand of the clock and watch them.">
+<link rel="canonical" href="https://rotor.herton.work/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="rotor: motion, right on time">
+<meta property="og:description" content="21 small animations for web pages, one class each. Turn the hand of the clock and watch them.">
+<meta property="og:url" content="https://rotor.herton.work/">
+<meta property="og:image" content="https://rotor.herton.work/docs/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"rotor","description":"Small animations for web pages, one class each. A page gets the CSS for the ones it uses.","codeRepository":"https://github.com/hertonwork/rotor","url":"https://rotor.herton.work/","programmingLanguage":"CSS","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Herton Fontineli","url":"https://herton.work/"}}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b5301b'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23fff' stroke='%2312383b' stroke-width='3'/%3E%3Cpath stroke='%230c2b2e' stroke-width='5' stroke-linecap='round' d='M32 32V17M32 32l9 7'/%3E%3C/svg%3E">
+<!-- One file, nothing else to fetch. The ro- classes are rotor, the other short ones are sscss: the build writes only the
+     rules this page uses, and this page happens to use every part rotor has. The first block of plain CSS is what the
+     pages of minim, sscss, rotor and solos share (docs/house.mjs), the second is this page's own. -->
+<style data-sscss>/*! sscss herton.work */*,::before,::after{box-sizing:border-box;border:0 solid}body{margin:0;font:16px/1.5 ui-sans-serif,system-ui,sans-serif;background:var(--bg);color:var(--ink)}img,svg{max-width:100%;height:auto}:root{--ink:#0b0f14;--mut:#4b5563;--bg:#fff;--sf:#f2f4f7;--sf2:#dfe3e9;--acc:#1a7a37;--acci:#fff;--r:8px}@media(prefers-color-scheme:dark){:root{--ink:#e6edf3;--mut:#9ca3af;--bg:#0d1117;--sf:#161b22;--sf2:#2a313b;--acc:#3fb950;--acci:#0d1117}}.ac{align-items:center}.an-fx{transition:background .15s,transform .12s,color .15s}.an-fx:active{transform:scale(.97)}.b{font-weight:700}.c4{grid-template-columns:repeat(4,minmax(0,1fr))}.cm{color:var(--mut)}.ctr{text-align:center}.f{display:flex}.fc{display:flex;flex-direction:column}.fw{flex-wrap:wrap}.g2{gap:0.5rem}.g3{gap:0.75rem}.g5{gap:1.5rem}.g6{gap:2rem}.g8{gap:4rem}.gr{display:grid}.gr>*{min-width:0}.hd{display:none}.jb{justify-content:space-between}.mt2{margin-top:0.5rem}.mt3{margin-top:0.75rem}.mt5{margin-top:1.5rem}.mt6{margin-top:2rem}.mx{margin-inline:auto}.nu{text-decoration:none}.oh{overflow:hidden}.pb5{padding-bottom:1.5rem}.pb6{padding-bottom:2rem}.pb7{padding-bottom:3rem}.pb8{padding-bottom:4rem}.pt7{padding-top:3rem}.pt9{padding-top:6rem}.px5{padding-inline:1.5rem}.r{border-radius:var(--r)}.sb{font-weight:600}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.sy3>*+*{margin-top:0.75rem}.sy5>*+*{margin-top:1.5rem}@media(min-width:768px){.m-ib{display:inline-block}}@media(prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}[hidden]{display:none!important}</style>
+<style>
+:root{--ink:#0c2b2e;--mut:#3f5a5c;--bg:#fff;--sf:#e8f0ee;--sf2:#cddcd9;--acc:#0f5a5e;--acci:#fff;--rail:#0f5a5e;--rail2:#0a4447;--iron:#12383b;--straw:#fff0bd;--rays:#b5301b;--rays2:#fff0bd;--face:#ffd95e;--turn:0deg;--grow:1;--open:1;--field:#0f5a5e;--key:#0c2b2e;--wall:#f5ab90;--wall2:#da846a;--out:#e59479;--r:10px;--wood:#8a4f24;--wood2:#623515;--red:#b5301b;--red2:#8b2110;--straw2:#ecd28a;--straw3:#a67c25;--brass:#f2b430}
+@media(prefers-color-scheme:dark){:root{--ink:#fbf0d0;--mut:#b7c9c3;--bg:#0a2023;--sf:#123639;--sf2:#1f4d50;--acc:#f2b430;--acci:#0c2b2e;--rail:#f2b430;--rail2:#b98112;--iron:#3d7276;--straw:#f3dc97;--rays:#8a5a1a;--rays2:#5d431b;--face:#bd8a35;--turn:-67.5deg;--grow:.8;--open:0;--field:#0f5a5e;--key:#fbf0d0;--wall:#3d1f1c;--wall2:#291210;--out:#552d29}}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2{letter-spacing:-.045em;line-height:.94;font-weight:800;text-wrap:balance}
+h1{font-size:clamp(3.3rem,9.4vw,8.4rem)}h2{font-size:clamp(2.3rem,5vw,4.4rem)}
+h3{font-size:1.25rem;letter-spacing:-.02em;line-height:1.2}
+p{max-width:62ch}ul,ol{list-style:none;margin:0;padding:0}
+a{color:inherit;text-underline-offset:.18em}
+button{font:inherit;color:inherit;cursor:pointer;background:none}
+pre{margin:0}code,pre,.cmd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.wrap{width:min(1240px,100% - 2*clamp(18px,4vw,40px))}
+.sec{padding-block:clamp(72px,10vw,150px)}
+.wall{background:var(--wall);color:var(--key)}.field{background:var(--field);color:#fff}
+.lead{font-size:clamp(1.1rem,1.5vw,1.3rem);line-height:1.5}
+.small{font-size:.94rem;line-height:1.45}
+.brand{font-weight:800;font-size:1.6rem;letter-spacing:-.05em;line-height:1}
+.cmd{display:inline-flex;gap:.9rem;align-items:center;font-size:.95rem;background:var(--key);color:var(--wall);min-height:52px;text-align:left}.cmd svg{display:block;flex:none}
+.get{display:inline-flex;align-items:center;min-height:44px;padding:0 1rem;background:var(--ink);color:var(--bg);font-size:.95rem;font-weight:600}
+/* far down the page: the browser lays it out when someone gets near */
+footer{overflow:clip;content-visibility:auto;contain-intrinsic-block-size:auto 1110px}
+/* the rail at the top, and at the bottom with everything back on it */
+.hall{position:relative;padding-bottom:6px;margin-bottom:-1px}
+.hall::before,.shelf::before{content:"";position:absolute;inset:0 0 auto;height:22px;background:linear-gradient(var(--rail) 80%,var(--rail2) 0);box-shadow:0 5px 0 var(--wall2)}
+.mark{padding-top:46px;font-weight:500;align-items:flex-start}.mark>:not(.brand){font-size:1rem;line-height:1.6rem}
+.pegs{gap:clamp(2px,1.6vw,20px)}
+.pegs a{position:relative;display:block;width:clamp(50px,5.4vw,64px);padding-top:9px;text-align:center;font-size:.86rem;font-weight:600;line-height:1.3}
+.pegs a::before,.shelf a::before{content:"";position:absolute;left:50%;top:3px;width:15px;height:15px;margin-left:-7.5px;border-radius:50%;background:radial-gradient(circle at 36% 32%,#fff6 0 18%,#0000 20%),var(--red);box-shadow:2px 3px 0 var(--rail2);z-index:1}
+.pegs svg{display:block;width:46px;height:69px;margin:0 auto 6px;overflow:visible}
+.cast{fill:var(--wall2)}.out{fill:var(--out)}
+.pegs [aria-current] span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.shelf{position:relative}.shelf a{position:relative;display:block;padding-top:11px;text-align:center}.shelf ul{gap:clamp(6px,2vw,28px)}
+.shelf a::before{top:0;width:22px;height:22px;margin-left:-11px}
+.shelf svg{display:block;width:min(100%,150px);margin:0 auto 1.1rem;overflow:visible}.shelf b{display:block;font-size:1.15rem;letter-spacing:-.02em}.shelf .small{display:block}
+.fine{max-width:none}
+.back{display:block}@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.back{animation:hang-up linear both;animation-timeline:view();animation-range:entry 0% cover 34%}}}@keyframes hang-up{from{transform:translateY(80%) rotate(-16deg);opacity:0}60%{opacity:1}}
+.rays{transform-origin:100px 152px;transform:rotate(var(--turn)) scale(var(--grow))}.eyes{transform-origin:100px 147px;transform:scaleY(var(--open))}.shut{opacity:calc(1 - var(--open))}
+.pend{transform-origin:100px 124px;animation:pend 1.6s ease-in-out infinite alternate}@keyframes pend{from{transform:rotate(5deg)}to{transform:rotate(-5deg)}}
+/* five letters that read the same from both ends, so they climb from both ends */
+.giant{font-weight:800;letter-spacing:-.05em;line-height:1;padding:.02em 0 .1em;white-space:nowrap;max-width:none;text-align:center}
+.giant[data-word=minim]{font-size:32vw}.giant[data-word=sscss]{font-size:36vw}.giant[data-word=rotor]{font-size:39vw}.giant[data-word=solos]{font-size:37vw}
+.giant.ro-letters>:nth-child(5){--i:0}.giant.ro-letters>:nth-child(2),.giant.ro-letters>:nth-child(4){--i:2}.giant.ro-letters>:nth-child(3){--i:4}
+@media(min-width:1024px){.head{grid-template-columns:minmax(0,8fr) minmax(0,5fr);align-items:end}}
+@media(max-width:560px){footer{contain-intrinsic-block-size:auto 690px}.mark{flex-direction:column;gap:.2rem}.mark>:not(.brand){font-size:.94rem}.pegs{margin-right:-6px}.pegs a{width:52px;font-size:.8rem}.pegs svg{width:40px;height:60px}.shelf .small{display:none}.shelf b{font-size:1rem}.cmd.r{font-size:min(.95rem,3.3vw);padding-inline:.9rem;gap:.7rem}}
+</style>
+<style>
+h1{line-height:.92}
+/* the clock and the bakery */
+.shopfloor{display:grid;gap:clamp(20px,3vw,44px);align-items:start}
+.case{position:relative;width:min(100%,400px);margin:0 auto}.big{display:block;width:100%;height:auto;overflow:visible}
+/* the part people hold: a plain circle over the drawing, because touch-action does not reach inside an svg */
+#face{position:absolute;top:0;left:11.1%;width:77.8%;aspect-ratio:1;margin-top:6.5%;border-radius:50%;cursor:grab;touch-action:none}#face:active{cursor:grabbing}.shopfloor:has(#time:focus-visible) #face{outline:3px solid var(--key);outline-offset:3px}
+#hand{transform-origin:100px 63px}.big text{font:800 6.4px ui-sans-serif,system-ui,sans-serif;fill:#0c2b2e;text-anchor:middle;dominant-baseline:central;user-select:none}.big #now{font-size:8.4px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.shop{position:relative;background:#fffdf7;color:#0c2b2e;color-scheme:light;border-radius:6px;box-shadow:12px 14px 0 var(--wall2);padding:clamp(18px,2.6vw,36px);display:grid;gap:1.4rem 2.4rem;--acc:#b5301b}
+.shop .lit{outline:3px dashed #b5301b;outline-offset:6px;border-radius:2px}
+.s-h{font-size:clamp(2.6rem,5.6vw,4.4rem);font-weight:800;letter-spacing:-.05em;line-height:.95}
+.s-type{font-size:1rem;font-weight:600;line-height:1.5}
+.s-list li{display:flex;justify-content:space-between;padding:.5rem 0;border-top:2px solid #0c2b2e;font-weight:600}
+.s-loaf{position:relative;width:min(100%,250px);margin:auto}.s-loaf svg{display:block;width:100%;overflow:visible}.s-loaf .ro-draw>path{fill:none;stroke:#0f5a5e;stroke-width:5;stroke-linecap:round}
+.s-tag{position:absolute;right:-6px;top:8px;display:grid;place-items:center;width:66px;height:66px;border-radius:50%;background:#f2b430;font-size:1.02rem;rotate:8deg}
+.s-oven{height:14px;border-radius:7px;background:#e8dfc8;overflow:hidden}.s-oven b{display:block;height:100%;background:#b5301b;border-radius:7px}
+.s-bars{display:flex;align-items:end;gap:7px;height:62px}.s-bars i{flex:1;background:#0f5a5e}
+/* the timetable: when each of them starts and stops, read from the browser */
+.times{background:#0a2023;color:#fbf0d0;border-radius:6px;padding:1rem clamp(14px,2vw,24px) 1.1rem;--name:6.4rem}
+.times input{display:block;width:calc(100% - var(--name) + 16px);margin:0 0 .3rem calc(var(--name) - 8px);height:32px;accent-color:#f2b430;cursor:pointer}
+#rows{position:relative;min-height:226px}#rows::after{content:"";position:absolute;top:0;bottom:0;left:calc(var(--name) + (100% - var(--name))*var(--t,1));width:2px;background:#f2b430}
+#rows li{display:grid;grid-template-columns:var(--name) 1fr;align-items:center;min-height:28px;font-size:.86rem;cursor:default}#rows li.on code{color:#f2b430}#rows span{display:grid;gap:2px}#rows i{display:block;height:4px;border-radius:2px;background:#7fa39c}#rows li.on i{background:#f2b430}
+@media(min-width:1024px){.shopfloor{grid-template-columns:minmax(0,5fr) minmax(0,8fr)}.shop{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.case{width:min(100%,430px)}.clock{height:0;min-height:100%;overflow:clip;overflow-clip-margin:40px}.clock{overflow-y:clip;overflow-x:visible}}
+@media(max-width:1023px){.case{width:min(74vw,320px)}.clock{height:min(84vw,364px);overflow:hidden}}
+/* the drawer */
+.drawer{content-visibility:auto;contain-intrinsic-block-size:auto 1820px;--w1:#a8652f;--w2:#8a4f24;--w3:#623515;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;padding:12px;background:var(--w2);border-radius:8px;box-shadow:0 0 0 5px var(--w3),14px 16px 0 5px var(--sf2)}
+.cell{position:relative;display:flex;flex-direction:column;min-width:0;background:#fff6dc;color:#2a1a10;border-radius:3px;box-shadow:inset 0 5px 0 #0002;color-scheme:light;--ink:#2a1a10;--bg:#fff;--acc:#0f5a5e;--r:8px}
+.cell.name{background:none;box-shadow:none;color:#fff6dc;justify-content:flex-end;padding:1rem}.cell.name h3{font-size:1.5rem;line-height:1.08;text-wrap:balance}
+.cell:has(.take :checked){background:#f2b430}
+.demo{height:138px;display:grid;place-items:center;overflow:clip;padding:0 14px;font-weight:700}
+.play{position:absolute;inset:0 0 auto;height:138px;width:100%;border-radius:3px}
+.take{display:flex;gap:.6rem;align-items:center;min-height:44px;padding:0 .9rem;font-weight:700;cursor:pointer}.take input{width:20px;height:20px;margin:0;accent-color:#b5301b}.take span{margin-left:auto;font-weight:500;font-size:.88rem}
+.cell p.what{padding:0 .9rem 1rem;font-size:.92rem;line-height:1.35}
+.all{background:none;color:#fff6dc;box-shadow:none;justify-content:center;gap:.8rem;padding:1rem}
+.d-h{font-size:1.9rem;letter-spacing:-.04em;line-height:1.05}.d-big{font-size:3.7rem;line-height:1;letter-spacing:-.05em;font-weight:800}.d-type{font-size:1.02rem}
+.d-note,.d-page{width:120px;background:#fff;padding:14px;border-radius:4px;box-shadow:4px 5px 0 #0002}.d-note i,.d-page i{display:block;height:7px;margin:6px 0;background:#0f5a5e;border-radius:3px}.d-note i:first-child,.d-page i:first-child{width:60%;height:12px;background:#b5301b}
+.d-page{width:150px;padding:18px}.d-list{width:150px}.d-list li{height:14px;margin:7px 0;border-radius:3px;background:#0f5a5e}.d-list li:nth-child(even){background:#b5301b}
+.d-bag{position:relative;width:96px;height:78px;background:#c98a2e;border-radius:4px 4px 10px 10px}.d-tag{position:absolute;right:-20px;top:-18px;padding:.4rem .7rem;border-radius:99px;background:#b5301b;color:#fff;font-size:.95rem}
+.d-bars{display:flex;align-items:end;gap:9px;height:92px}.d-bars i{width:19px;background:#0f5a5e}.d-line{width:170px;height:80px;overflow:visible}.d-line path{fill:none;stroke:#b5301b;stroke-width:6;stroke-linecap:round}
+.d-track{width:170px;height:20px;border-radius:10px;background:#e8d9b4;overflow:hidden}.d-track b{display:block;height:100%;background:#0f5a5e}
+.demo:has(.ro-flood){padding:0}.demo .d-flood{width:100%;height:138px;display:grid;place-items:center;font-size:1.3rem;view-timeline:none;animation:ro-flood-ink 1.6s linear both}.demo .d-flood::before{position:absolute;inset:0;height:100%;margin:0;animation:ro-flood 6s linear both}.demo .d-page{animation:ro-tilt 1.2s cubic-bezier(.2,.8,.2,1) both}
+.d-nav{position:relative!important;display:flex;gap:1rem;width:min(100%,210px);padding:.7rem .9rem;border-radius:6px;font-size:.95rem;z-index:0!important}.d-nav span{font-weight:500}.d-nav.night{--ro-nav:#0a2023;--ro-nav-ink:#fbf0d0}
+.d-tabs{display:flex;padding:5px;border-radius:12px;background:#e8d9b4;font-size:.95rem;--ro-pill:#fff}.d-tabs label{padding:.45rem .8rem}.d-tabs input{position:absolute;opacity:0}
+.d-wipe{display:grid;width:min(100%,180px);height:86px;border-radius:6px;overflow:hidden;font-size:1.15rem}.d-wipe>*{display:grid;place-items:center;background:#f2b430}.d-wipe>:last-child{background:#0c2b2e;color:#fff}.d-wipe>[hidden]{display:none}
+.d-swap{font-size:1.5rem;text-align:center}.d-swap b:first-child{color:#8b2110}.d-swap b:last-child{color:#0f5a5e}
+.d-peg{align-self:start;width:88px}.d-peg svg{display:block;width:100%;overflow:visible}.d-btn{padding:.75rem 1.15rem;background:#0c2b2e;color:#fff;border-radius:8px}.d-link{font-size:1.15rem;padding-bottom:3px}
+.d-flip>*{display:grid;place-items:center;width:120px;height:84px;border-radius:6px;background:#b5301b;color:#fff;font-size:1.1rem}.d-flip>:last-child{background:#0f5a5e}.d-spin{font-size:2.8rem;color:#b5301b}.d-glow{width:44px}.d-glow svg{display:block;width:100%}
+.demo.dark{background:#0c2b2e;border-radius:3px 3px 0 0}
+.tally{transition:translate .35s,opacity .2s,visibility .35s;position:sticky;bottom:12px;z-index:3;display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:center;justify-content:space-between;margin-top:26px;padding:.8rem 1rem .8rem 1.2rem;background:#0c2b2e;color:#fff6dc;border-radius:10px;font-weight:600}.tally .get{background:#f2b430;color:#0c2b2e}.tally.none{visibility:hidden;opacity:0;translate:0 30px}
+.code{margin-top:18px;max-height:15rem;overflow:auto;padding:1.1rem 1.2rem;background:var(--sf);border-radius:10px;font-size:.84rem;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+/* a stopped clock */
+.stopped svg{display:block;height:clamp(340px,42vw,560px);margin:0 auto;overflow:visible}.stopped .cast{fill:#0a4447}
+.stopped .hh,.stopped .mm{transform-origin:100px 63px}
+.agent{background:var(--field);color:#fff;border-radius:18px;padding:clamp(20px,3vw,40px);box-shadow:14px 16px 0 var(--sf2)}.agent pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:clamp(.84rem,1.1vw,.98rem);line-height:1.65}.agent .get{background:#f2b430;color:#0c2b2e}
+.run{padding:1.1rem 0;border-top:2px solid var(--sf2)}.run pre{font-size:.95rem;font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(min-width:1024px){.half{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center}.half.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+@media(max-width:560px){.drawer{contain-intrinsic-block-size:auto 3650px;grid-template-columns:1fr 1fr;gap:9px;padding:9px}.cell.name{grid-column:1/-1;padding:1.2rem .4rem .3rem}.cell.name h3{font-size:1.3rem}.cell.all{grid-column:1/-1}.take{padding:0 .6rem;gap:.45rem;font-size:.86rem}.take span{display:none}.cell p.what{padding:0 .6rem .8rem;font-size:.85rem}.demo{padding:0 8px}.d-h{font-size:1.45rem}.d-line,.d-track{width:120px}.d-list{width:112px}.d-tabs{font-size:.8rem}.d-tabs label{padding:.4rem .5rem}.d-type{font-size:.84rem}.d-nav{gap:.6rem;font-size:.8rem}.times{--name:5.4rem}#rows li{font-size:.76rem}}
+.still *,.still ::before,.still ::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}.still .back{animation:none!important}
+</style>
+<style data-rotor>/*! rotor herton.work */:is(.ro-words,.ro-letters,.ro-cascade,.ro-bars)>:nth-child(2){--i:1}:is(.ro-words,.ro-letters,.ro-cascade,.ro-bars)>:nth-child(3){--i:2}:is(.ro-words,.ro-letters,.ro-cascade,.ro-bars)>:nth-child(4){--i:3}:is(.ro-words,.ro-letters,.ro-cascade,.ro-bars)>:nth-child(5){--i:4}:is(.ro-words,.ro-letters,.ro-cascade,.ro-bars)>:nth-child(6){--i:5}:is(.ro-words,.ro-letters,.ro-cascade,.ro-bars)>:nth-child(7){--i:6}:is(.ro-words,.ro-letters,.ro-cascade,.ro-bars)>:nth-child(8){--i:7}:is(.ro-words,.ro-letters,.ro-cascade,.ro-bars)>:nth-child(9){--i:8}:is(.ro-words,.ro-letters,.ro-cascade,.ro-bars)>:nth-child(10){--i:9}:is(.ro-words,.ro-letters,.ro-cascade,.ro-bars)>:nth-child(11){--i:10}:is(.ro-words,.ro-letters,.ro-cascade,.ro-bars)>:nth-child(12){--i:11}@keyframes ro-rise{from{transform:translateY(.55em) rotate(5deg)}}.ro-words>*{display:inline-block;transform-origin:0 100%;animation:ro-rise .8s cubic-bezier(.2,.8,.2,1) calc(var(--i,0)*70ms) both}.ro-letters{overflow:clip}.ro-letters>*{display:inline-block;transition:transform .9s cubic-bezier(.2,.8,.2,1) calc(var(--i,0)*45ms)}@media screen{.ro-w.ro-letters>*{transform:translateY(105%);transition:none}}.ro-show{transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1)}@media screen{.ro-w.ro-show{opacity:0;transform:translateY(min(28px,50%));transition:none}}.ro-cascade>*{transition:opacity .5s calc(var(--i,0)*110ms),transform .7s cubic-bezier(.2,.8,.2,1) calc(var(--i,0)*110ms)}@media screen{.ro-w.ro-cascade>*{opacity:0;transform:translateY(16px);transition:none}}.ro-pop{transition:transform .45s cubic-bezier(.3,1.6,.5,1) var(--ro-delay,.5s)}@media screen{.ro-w.ro-pop,.ro-w .ro-pop{transform:scale(0);transition:none}}@supports(animation-timeline:view()){.ro-tilt{transform-origin:50% 100%;animation:ro-tilt linear both;animation-timeline:view();animation-range:entry 0% cover 42%}}@keyframes ro-tilt{from{transform:perspective(1100px) rotateX(26deg) scale(.93)}}.ro-flood{position:relative;isolation:isolate;overflow:clip;color:var(--ro-ink);background:var(--ro-to)}@supports(animation-timeline:view()){.ro-flood{background:var(--ro-from);view-timeline:--ro-flood;animation:ro-flood-ink linear both;animation-timeline:--ro-flood;animation-range:contain 0% contain 75%}.ro-flood::before{content:"";display:block;position:sticky;top:0;z-index:-1;height:100vh;margin-bottom:-100vh;background:var(--ro-to);animation:ro-flood linear both;animation-timeline:--ro-flood;animation-range:contain 0% contain 75%}}@keyframes ro-flood{from{clip-path:circle(0 at 50% 100%)}to{clip-path:circle(205vh at 50% 100%)}}@keyframes ro-flood-ink{0%,25%{color:var(--ink)}29%,to{color:var(--ro-ink)}}.ro-wipe{grid-area:1/1;z-index:1;clip-path:inset(0);transition:clip-path .65s cubic-bezier(.2,.8,.2,1),display .65s allow-discrete;@starting-style{clip-path:inset(0 0 0 100%)}}.ro-wipe[hidden]{z-index:0;display:none}.ro-tabs{position:relative;isolation:isolate;anchor-scope:--ro-tab}.ro-tabs>:is(:has(:checked),[aria-selected=true],[aria-pressed=true]){anchor-name:--ro-tab;background:var(--ro-pill,var(--bg));border-radius:var(--r)}@supports(anchor-name:--a){.ro-tabs>*{background:none!important}.ro-tabs::before{content:"";position:absolute;z-index:-1;position-anchor:--ro-tab;left:anchor(left);top:anchor(top);width:anchor-size(width);height:anchor-size(height);background:var(--ro-pill,var(--bg));border-radius:var(--r);transition:left .4s cubic-bezier(.2,.8,.2,1),top .4s cubic-bezier(.2,.8,.2,1),width .4s cubic-bezier(.2,.8,.2,1)}}.ro-swap{display:inline-grid;overflow:clip}.ro-swap>*{grid-area:1/1;transition:opacity .25s,transform .45s cubic-bezier(.2,.8,.2,1),visibility .25s}.ro-swap:not(.ro-on)>:last-child{opacity:0;visibility:hidden;transform:translateY(70%)}.ro-swap.ro-on>:first-child{opacity:0;visibility:hidden;transform:translateY(-70%)}.ro-bars>*{transform-origin:50% 100%;transition:transform .8s cubic-bezier(.2,.8,.2,1) calc(var(--i,0)*70ms)}@media screen{.ro-w.ro-bars>*{transform:scaleY(0);transition:none}}.ro-draw>path{stroke-dasharray:1;transition:stroke-dashoffset 1.4s ease-in-out}@media screen{.ro-w.ro-draw>path{stroke-dashoffset:1;transition:none}}.ro-fill{clip-path:inset(0);transition:clip-path 1.1s cubic-bezier(.2,.8,.2,1)}@media screen{.ro-w.ro-fill,.ro-w .ro-fill{clip-path:inset(0 100% 0 0);transition:none}}.ro-type{display:inline-block;overflow:clip;white-space:pre;vertical-align:bottom;box-sizing:content-box;width:calc(var(--n)*1ch);border-right:.12em solid;transition:width calc(var(--n)*48ms) steps(var(--n)) .2s;animation:ro-caret 1s steps(1) 8}@media screen{.ro-w.ro-type,.ro-w .ro-type{width:0;transition:none}}@keyframes ro-caret{50%{border-color:#0000}}.ro-spin{display:inline-block;width:1em;height:1em;border-radius:50%;border:.16em solid;border-right-color:#0000;animation:ro-spin .8s linear infinite}@keyframes ro-spin{to{transform:rotate(1turn)}}.ro-flip{display:grid;perspective:900px}.ro-flip>*{grid-area:1/1;backface-visibility:hidden;transition:transform .7s cubic-bezier(.2,.8,.2,1)}.ro-flip>:last-child{transform:rotateY(-180deg)}.ro-flip:is(:hover,:focus-visible,.ro-on)>:first-child{transform:rotateY(180deg)}.ro-flip:is(:hover,:focus-visible,.ro-on)>:last-child{transform:none}.ro-glow{position:relative;isolation:isolate}.ro-glow::before{content:"";position:absolute;z-index:-1;inset:-40%;pointer-events:none;background:radial-gradient(closest-side,var(--ro-light,var(--acc)),#0000);animation:ro-glow 5s ease-in-out infinite alternate}@keyframes ro-glow{from{opacity:.55;transform:scale(.92)}}.ro-nav{position:sticky;top:0;z-index:9;color:var(--ro-nav-ink,var(--ink));background:var(--ro-nav,var(--bg));transition:background .35s,color .35s}.ro-swing{transform-origin:50% 0;animation:ro-swing 2.6s ease-out both}:is(:hover,:focus-visible)>.ro-swing,.ro-swing.ro-on{animation-name:ro-swing,ro-swing-again}@keyframes ro-swing{0%{transform:rotate(7deg)}20%{transform:rotate(-5deg)}40%{transform:rotate(3.2deg)}60%{transform:rotate(-1.8deg)}80%{transform:rotate(.7deg)}to{transform:none}}@keyframes ro-swing-again{15%{transform:rotate(-5deg)}35%{transform:rotate(3.6deg)}55%{transform:rotate(-2.2deg)}78%{transform:rotate(1deg)}}.ro-arrow>:last-child{display:inline-block;transition:transform .25s cubic-bezier(.2,.8,.2,1)}.ro-arrow:is(:hover,:focus-visible,.ro-on)>:last-child{transform:translateX(.25em)}.ro-line{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .3s cubic-bezier(.2,.8,.2,1)}.ro-line:is(:hover,:focus-visible,.ro-on){background-size:100% 2px}@media(prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="chair" viewBox="0 0 200 300"><g class="cast" transform="translate(20 9)"><path d="M52 24h92v176l18 6v100h-9V206H51v100h-9V200l10-10z"/></g><g fill="var(--wood2)"><path d="M62 184h7v84h-7zM131 184h7v84h-7z"/><path d="M62 214h76v5H62zM62 244h76v5H62z"/></g>
+<g fill="var(--wood)"><path d="M51 18h9v168h-9zM140 18h9v168h-9z"/><circle cx="55.5" cy="13" r="6.5"/><circle cx="144.5" cy="13" r="6.5"/><path d="M59 26q41-14 82 0v17q-41-13-82 0zM59 66q41-12 82 0v16q-41-11-82 0zM59 106q41-10 82 0v15q-41-9-82 0z"/></g>
+<path fill="var(--wood2)" d="M59 41q41-13 82 0v3q-41-13-82 0zM59 80q41-11 82 0v3q-41-11-82 0zM59 119q41-9 82 0v3q-41-9-82 0z"/>
+<path fill="#fff" d="M54 164h92l17 30H37z"/>
+<g fill="var(--cloth,var(--red))"><path d="M59 164h9l-2.0 30h-11z"/><path d="M77 164h9l-0.2 30h-11z"/><path d="M95 164h9l1.6 30h-11z"/><path d="M113 164h9l3.4 30h-11z"/><path d="M131 164h9l5.2 30h-11z"/></g>
+<g fill="var(--cloth,var(--red))" opacity=".75"><path d="M51.7 168h96.6l3.4 6H48.3zM45.5 180h109l4 7H41.5z"/></g>
+<g fill="var(--wood)"><path d="M36 190h10v104H36zM154 190h10v104h-10z"/><path d="M44 218h112v6H44zM44 252h112v6H44z"/></g>
+<path fill="#fff" opacity=".22" d="M51 18h3v146h-3zM140 18h3v146h-3zM36 194h3v100h-3zM154 194h3v100h-3z"/></symbol><symbol id="chair-out" viewBox="0 0 200 300"><path d="M52 24h92v176l18 6v100h-9V206H51v100h-9V200l10-10z"/></symbol><symbol id="broom" viewBox="0 0 200 300"><g class="cast" transform="translate(20 9)"><path d="M96 20h9v140l14 14 38 122H48l38-122 10-14z"/></g><path fill="none" stroke="var(--red)" stroke-width="3.5" d="M100 34q-13-20 0-32q13 12 0 32"/>
+<path fill="var(--wood)" d="M95 28q5-5 10 0v132H95z"/><path fill="#fff" opacity=".25" d="M95 28l3-2v134h-3z"/>
+<path fill="var(--straw)" d="M86 172q14-7 28 0q11 60 40 118H46q29-58 40-118z"/><path fill="var(--straw2)" d="M106 169l8 3q11 60 40 118h-28q-18-60-20-121z"/>
+<g fill="none" stroke="var(--straw3)" stroke-width="1.5"><path d="M90 174Q84 230 54 290"/><path d="M92.5 174Q88 230 65.5 290"/><path d="M95 174Q92 230 77 290"/><path d="M97.5 174Q96 230 88.5 290"/><path d="M100 174Q100 230 100 290"/><path d="M102.5 174Q104 230 111.5 290"/><path d="M105 174Q108 230 123 290"/><path d="M107.5 174Q112 230 134.5 290"/><path d="M110 174Q116 230 146 290"/></g>
+<g fill="none" stroke="var(--red)" stroke-width="3.5"><path d="M81 194q19-6 38 0M76 210q24-7 48 0M71 226q29-8 58 0"/></g>
+<path fill="var(--iron)" d="M88 154h24l3 19H85z"/><path fill="#fff" opacity=".2" d="M88 158h24v2H88zM87 164h26v2H87z"/></symbol><symbol id="broom-out" viewBox="0 0 200 300"><path d="M96 20h9v140l14 14 38 122H48l38-122 10-14z"/></symbol><symbol id="clock" viewBox="0 0 200 300"><g class="cast" transform="translate(20 19)"><path d="M56 18h90v92h-9v136h7v16H58v-16h7V110h-9z"/></g><path fill="var(--red2)" d="M88 0h24v22H88z"/><circle cx="100" cy="8" r="4" fill="var(--rail)"/>
+<path fill="var(--red)" d="M54 18h92v96H54zM64 114h72v136H64zM57 250h86v14H57z"/><path fill="var(--red2)" d="M138 18h8v96h-8zM129 114h7v136h-7zM54 108h92v6H54zM57 259h86v5H57z"/>
+<circle cx="100" cy="63" r="37" fill="#fff"/><circle cx="100" cy="63" r="37" fill="none" stroke="var(--iron)" stroke-width="3"/>
+<g stroke="#0c2b2e" stroke-width="2.5"><path d="M100 31v8" transform="rotate(0 100 63)"/><path d="M100 31v4" transform="rotate(30 100 63)"/><path d="M100 31v4" transform="rotate(60 100 63)"/><path d="M100 31v8" transform="rotate(90 100 63)"/><path d="M100 31v4" transform="rotate(120 100 63)"/><path d="M100 31v4" transform="rotate(150 100 63)"/><path d="M100 31v8" transform="rotate(180 100 63)"/><path d="M100 31v4" transform="rotate(210 100 63)"/><path d="M100 31v4" transform="rotate(240 100 63)"/><path d="M100 31v8" transform="rotate(270 100 63)"/><path d="M100 31v4" transform="rotate(300 100 63)"/><path d="M100 31v4" transform="rotate(330 100 63)"/></g>
+<path stroke="#0c2b2e" stroke-width="4" stroke-linecap="round" d="M100 63L84 52"/><path stroke="#0c2b2e" stroke-width="3" stroke-linecap="round" d="M100 63l17-20"/><circle cx="100" cy="63" r="4" fill="#0c2b2e"/>
+<path fill="var(--iron)" d="M76 124h48v114H76z"/>
+<g class="pend"><path stroke="var(--brass)" stroke-width="3" d="M100 124v78"/><circle cx="100" cy="208" r="14" fill="var(--brass)"/><circle cx="96" cy="204" r="5" fill="#fff" opacity=".6"/></g>
+<path fill="#fff" opacity=".18" d="M54 18h5v90h-5zM64 114h4v136h-4z"/></symbol><symbol id="clock-out" viewBox="0 0 200 300"><path d="M56 18h90v92h-9v136h7v16H58v-16h7V110h-9z"/></symbol><symbol id="sun" viewBox="0 0 200 300"><g class="cast" transform="translate(10 9)"><path d="M97 34h6v72h-6z"/><g class="rays"><path d="M88 104L100 56l12 48z" transform="rotate(0 100 152)"/><path d="M88 104L100 56l12 48z" transform="rotate(45 100 152)"/><path d="M88 104L100 56l12 48z" transform="rotate(90 100 152)"/><path d="M88 104L100 56l12 48z" transform="rotate(135 100 152)"/><path d="M88 104L100 56l12 48z" transform="rotate(180 100 152)"/><path d="M88 104L100 56l12 48z" transform="rotate(225 100 152)"/><path d="M88 104L100 56l12 48z" transform="rotate(270 100 152)"/><path d="M88 104L100 56l12 48z" transform="rotate(315 100 152)"/><path d="M92 106q-6-11 1-19 6-7 3-18 13 9 11 20-2 9 2 17z" transform="rotate(22.5 100 152)"/><path d="M92 106q-6-11 1-19 6-7 3-18 13 9 11 20-2 9 2 17z" transform="rotate(67.5 100 152)"/><path d="M92 106q-6-11 1-19 6-7 3-18 13 9 11 20-2 9 2 17z" transform="rotate(112.5 100 152)"/><path d="M92 106q-6-11 1-19 6-7 3-18 13 9 11 20-2 9 2 17z" transform="rotate(157.5 100 152)"/><path d="M92 106q-6-11 1-19 6-7 3-18 13 9 11 20-2 9 2 17z" transform="rotate(202.5 100 152)"/><path d="M92 106q-6-11 1-19 6-7 3-18 13 9 11 20-2 9 2 17z" transform="rotate(247.5 100 152)"/><path d="M92 106q-6-11 1-19 6-7 3-18 13 9 11 20-2 9 2 17z" transform="rotate(292.5 100 152)"/><path d="M92 106q-6-11 1-19 6-7 3-18 13 9 11 20-2 9 2 17z" transform="rotate(337.5 100 152)"/></g><circle cx="100" cy="152" r="52"/></g><g class="rays"><g fill="var(--rays2)"><path d="M92 106q-6-11 1-19 6-7 3-18 13 9 11 20-2 9 2 17z" transform="rotate(22.5 100 152)"/><path d="M92 106q-6-11 1-19 6-7 3-18 13 9 11 20-2 9 2 17z" transform="rotate(67.5 100 152)"/><path d="M92 106q-6-11 1-19 6-7 3-18 13 9 11 20-2 9 2 17z" transform="rotate(112.5 100 152)"/><path d="M92 106q-6-11 1-19 6-7 3-18 13 9 11 20-2 9 2 17z" transform="rotate(157.5 100 152)"/><path d="M92 106q-6-11 1-19 6-7 3-18 13 9 11 20-2 9 2 17z" transform="rotate(202.5 100 152)"/><path d="M92 106q-6-11 1-19 6-7 3-18 13 9 11 20-2 9 2 17z" transform="rotate(247.5 100 152)"/><path d="M92 106q-6-11 1-19 6-7 3-18 13 9 11 20-2 9 2 17z" transform="rotate(292.5 100 152)"/><path d="M92 106q-6-11 1-19 6-7 3-18 13 9 11 20-2 9 2 17z" transform="rotate(337.5 100 152)"/></g><g fill="var(--rays)"><path d="M88 104L100 56l12 48z" transform="rotate(0 100 152)"/><path d="M88 104L100 56l12 48z" transform="rotate(45 100 152)"/><path d="M88 104L100 56l12 48z" transform="rotate(90 100 152)"/><path d="M88 104L100 56l12 48z" transform="rotate(135 100 152)"/><path d="M88 104L100 56l12 48z" transform="rotate(180 100 152)"/><path d="M88 104L100 56l12 48z" transform="rotate(225 100 152)"/><path d="M88 104L100 56l12 48z" transform="rotate(270 100 152)"/><path d="M88 104L100 56l12 48z" transform="rotate(315 100 152)"/></g></g>
+<circle cx="100" cy="21" r="15" fill="none" stroke="var(--iron)" stroke-width="5"/><path fill="var(--iron)" d="M97 34h6v72h-6z"/>
+<circle cx="100" cy="152" r="52" fill="var(--iron)"/><circle cx="100" cy="152" r="46" fill="var(--face)"/>
+<path fill="#fff" opacity=".4" d="M60 146a40 40 0 0 1 27-32l2 5a36 36 0 0 0-24 28z"/>
+<g fill="var(--red)" opacity=".55"><circle cx="73" cy="162" r="7"/><circle cx="127" cy="162" r="7"/></g>
+<g fill="none" stroke="#0c2b2e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path class="shut" d="M76 146q7 7 14 0M110 146q7 7 14 0"/><path d="M75 134q8-6 16-1M109 133q8-5 16 1M100 144l-4 15h7M86 170q14 11 28 0"/></g>
+<g class="eyes" fill="#0c2b2e"><circle cx="83" cy="147" r="5"/><circle cx="117" cy="147" r="5"/></g></symbol><symbol id="sun-out" viewBox="0 0 200 300"><path d="M97 34h6v72h-6z"/><g class="rays"><path d="M88 104L100 56l12 48z" transform="rotate(0 100 152)"/><path d="M88 104L100 56l12 48z" transform="rotate(45 100 152)"/><path d="M88 104L100 56l12 48z" transform="rotate(90 100 152)"/><path d="M88 104L100 56l12 48z" transform="rotate(135 100 152)"/><path d="M88 104L100 56l12 48z" transform="rotate(180 100 152)"/><path d="M88 104L100 56l12 48z" transform="rotate(225 100 152)"/><path d="M88 104L100 56l12 48z" transform="rotate(270 100 152)"/><path d="M88 104L100 56l12 48z" transform="rotate(315 100 152)"/><path d="M92 106q-6-11 1-19 6-7 3-18 13 9 11 20-2 9 2 17z" transform="rotate(22.5 100 152)"/><path d="M92 106q-6-11 1-19 6-7 3-18 13 9 11 20-2 9 2 17z" transform="rotate(67.5 100 152)"/><path d="M92 106q-6-11 1-19 6-7 3-18 13 9 11 20-2 9 2 17z" transform="rotate(112.5 100 152)"/><path d="M92 106q-6-11 1-19 6-7 3-18 13 9 11 20-2 9 2 17z" transform="rotate(157.5 100 152)"/><path d="M92 106q-6-11 1-19 6-7 3-18 13 9 11 20-2 9 2 17z" transform="rotate(202.5 100 152)"/><path d="M92 106q-6-11 1-19 6-7 3-18 13 9 11 20-2 9 2 17z" transform="rotate(247.5 100 152)"/><path d="M92 106q-6-11 1-19 6-7 3-18 13 9 11 20-2 9 2 17z" transform="rotate(292.5 100 152)"/><path d="M92 106q-6-11 1-19 6-7 3-18 13 9 11 20-2 9 2 17z" transform="rotate(337.5 100 152)"/></g><circle cx="100" cy="152" r="52"/></symbol></svg>
+<header class="hall wall">
+<div class="wrap mx f jb g5">
+<div class="f fw g5 mark"><a href="#top" class="brand nu">rotor</a><a class="ro-line hd m-ib" href="#drawer">Parts</a><a class="ro-line" href="https://github.com/hertonwork/rotor">GitHub</a></div>
+<nav aria-label="The four projects"><ul class="f pegs"><li><a class="nu" href="https://minim.herton.work/"><svg viewBox="0 0 200 300" class="ro-swing" aria-hidden="true"><use href="#chair"/></svg><span>minim</span></a></li><li><a class="nu" href="https://sscss.herton.work/"><svg viewBox="0 0 200 300" class="ro-swing" aria-hidden="true"><use href="#broom"/></svg><span>sscss</span></a></li><li><a class="nu" href="#top" aria-current="page"><svg viewBox="0 0 200 300" class="out" aria-hidden="true"><use href="#clock-out"/></svg><span>rotor</span></a></li><li><a class="nu" href="https://solos.herton.work/"><svg viewBox="0 0 200 300" class="ro-swing" aria-hidden="true"><use href="#sun"/></svg><span>solos</span></a></li></ul></nav>
+</div>
+</header>
+<main>
+
+<section class="wall oh" id="top">
+<div class="wrap mx gr g6 head pt7 pb6">
+<h1 class="ro-words"><span>Motion,</span> <span>right</span> <span>on</span> <span>time.</span></h1>
+<div class="sy5"><p class="lead">rotor is 21 small animations for web pages, one class each. Put a class on your HTML, run one command, and the page gets the CSS for what it uses. Below is a clock. Take it by the hand.</p>
+<button type="button" class="cmd r px5 an-fx" data-copy="npx skills add hertonwork/rotor"><span class="sr">Copy: </span><span>npx skills add hertonwork/rotor</span><span class="ro-swap" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 4V3H3v10h1"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l4 4 8-10"/></svg></span></button>
+<p><a href="#drawer" class="sb">Or pick the parts yourself.</a></p></div>
+</div>
+<div class="wrap mx shopfloor" id="clock">
+<div class="clock"><div class="case"><svg viewBox="46 14 108 250" class="big"><g class="cast"><path transform="translate(9 9)" d="M54 18h92v96h-10v160H64V114H54z"/></g>
+<path fill="var(--red)" d="M54 18h92v96H54zM64 114h72v160H64z"/><path fill="var(--red2)" d="M138 18h8v96h-8zM129 114h7v160h-7zM54 108h92v6H54z"/><path fill="#fff" opacity=".18" d="M54 18h5v90h-5zM64 114h4v160h-4z"/>
+<path fill="var(--iron)" d="M76 136h48v146H76z"/><path fill="#8b2110" d="M77 118h46v13H77z"/><path fill="#fff6dc" d="M78 119h44v11H78z"/><text id="now" x="100" y="125">1.50 s</text><g class="pend"><path stroke="var(--brass)" stroke-width="3" d="M100 136v52"/><circle cx="100" cy="194" r="14" fill="var(--brass)"/><circle cx="96" cy="190" r="5" fill="#fff" opacity=".6"/></g>
+<g><circle cx="100" cy="63" r="42" fill="var(--iron)"/><circle cx="100" cy="63" r="39" fill="#fff"/><g fill="none" stroke="#0c2b2e" transform="rotate(-90 100 63)"><circle cx="100" cy="63" r="36.2" stroke-width="3" pathLength="30" stroke-dasharray=".12 .88" stroke-dashoffset=".06"/><circle cx="100" cy="63" r="35.2" stroke-width="5" pathLength="6" stroke-dasharray=".045 .955" stroke-dashoffset=".0225"/></g>
+<text x="100.0" y="37.5">0</text><text x="122.1" y="50.3">.25</text><text x="122.1" y="75.8">.5</text><text x="100.0" y="88.5">.75</text><text x="77.9" y="75.8">1</text><text x="77.9" y="50.3">1.25</text>
+<g id="hand"><path stroke="#0c2b2e" stroke-width="3" stroke-linecap="round" d="M100 71V34"/><circle cx="100" cy="63" r="4" fill="#0c2b2e"/><circle cx="100" cy="30" r="7" fill="var(--red)" stroke="#fff" stroke-width="2"/></g></g></svg><div id="face"></div></div></div>
+<div class="gr g5 pb8">
+<div class="shop" id="stage" role="img" aria-label="A small page for a bakery. Its parts arrive as you turn the hand of the clock.">
+<div class="fc jb g5">
+<p class="s-h ro-words" data-at="1"><span>Hot</span> <span>bread</span> <span>at</span> <span>six.</span></p>
+<div><code class="s-type ro-type" data-at="1" style="--n:16">open until eight</code>
+<ul class="s-list ro-cascade mt3" data-at="1"><li><span>French rolls</span><span>6:00</span></li><li><span>Cheese bread</span><span>7:30</span></li><li><span>Corn cake</span><span>15:00</span></li></ul></div>
+</div>
+<div class="fc jb g5">
+<div class="s-loaf"><svg viewBox="0 0 220 150" class="ro-draw" data-at="1"><g><path fill="#623515" d="M20 112q0-42 92-42t92 42q0 30-22 30H42q-22 0-22-30z"/><path fill="#c98a2e" d="M20 106q0-40 92-40t92 40q0 28-22 28H42q-22 0-22-28z"/><path fill="#f0c879" d="M58 86q54-20 108 0-54 26-108 0z"/><path fill="#fff" opacity=".25" d="M34 98q8-18 34-24l2 5q-22 6-30 22z"/></g><path pathLength="1" d="M82 58c-12-12 12-20 0-34"/><path pathLength="1" d="M112 52c-12-12 12-20 0-34"/><path pathLength="1" d="M142 58c-12-12 12-20 0-34"/></svg><b class="s-tag ro-pop" data-at="1">Open</b></div>
+<div class="sy3"><p class="f jb sb"><span>Oven</span><span>220°</span></p><div class="s-oven"><b class="ro-fill" data-at="1" style="width:78%"></b></div>
+<div class="s-bars ro-bars" data-at="1"><i style="height:46%"></i><i style="height:58%"></i><i style="height:52%"></i><i style="height:70%"></i><i style="height:84%"></i><i style="height:100%"></i><i style="height:92%"></i></div></div>
+</div>
+</div>
+<div class="times"><input type="range" id="time" min="0" max="1500" value="1500" step="10" aria-label="Turn the hand"><ol id="rows"></ol></div>
+<div class="f fw ac g3"><button type="button" class="get r an-fx" id="play">Play it</button><button type="button" class="get r an-fx" id="slow">Play it slowly</button><p class="small" id="say" role="status">Seven classes on this little page. The bars show when each one starts and stops.</p></div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="drawer">
+<div class="wrap mx">
+<div class="gr g6 head pb8"><h2 class="ro-show">Open the back.</h2>
+<p class="lead">Every part there is, sorted by what it is for. Touch one to see it go. Tick the ones you want, and the code below is exactly theirs.</p></div>
+<ul class="drawer" id="parts">
+<li class="cell name"><h3>When something arrives</h3></li>
+<li class="cell" data-part="ro-words" data-play="again"><div class="demo" inert aria-hidden="true"><p class="d-h ro-words"><span>On</span> <span>the</span> <span>hour</span></p></div><button type="button" class="play" aria-label="Play ro-words"></button><label class="take"><input type="checkbox" value="ro-words"><code>ro-words</code><span>587 B</span></label><p class="what">Headline words rise into place, one after another, on load.</p></li>
+<li class="cell" data-part="ro-letters" data-play="see"><div class="demo" inert aria-hidden="true"><p class="d-big ro-letters"><span>t</span><span>i</span><span>c</span><span>k</span></p></div><button type="button" class="play" aria-label="Play ro-letters"></button><label class="take"><input type="checkbox" value="ro-letters"><code>ro-letters</code><span>622 B</span></label><p class="what">Giant letters climb up from behind an edge.</p></li>
+<li class="cell" data-part="ro-show" data-play="see"><div class="demo" inert aria-hidden="true"><div class="d-note ro-show"><i></i><i></i><i></i></div></div><button type="button" class="play" aria-label="Play ro-show"></button><label class="take"><input type="checkbox" value="ro-show"><code>ro-show</code><span>162 B</span></label><p class="what">A block fades and slides in when you reach it.</p></li>
+<li class="cell" data-part="ro-cascade" data-play="see"><div class="demo" inert aria-hidden="true"><ul class="d-list ro-cascade"><li></li><li></li><li></li><li></li></ul></div><button type="button" class="play" aria-label="Play ro-cascade"></button><label class="take"><input type="checkbox" value="ro-cascade"><code>ro-cascade</code><span>621 B</span></label><p class="what">The rows of a list arrive one by one.</p></li>
+<li class="cell" data-part="ro-pop" data-play="see"><div class="demo" inert aria-hidden="true"><span class="d-bag"><b class="d-tag ro-pop">New</b></span></div><button type="button" class="play" aria-label="Play ro-pop"></button><label class="take"><input type="checkbox" value="ro-pop"><code>ro-pop</code><span>157 B</span></label><p class="what">A badge or chart label pops out, slightly late.</p></li>
+<li class="cell" data-part="ro-type" data-play="see"><div class="demo" inert aria-hidden="true"><code class="d-type ro-type" style="--n:12">half past ten</code></div><button type="button" class="play" aria-label="Play ro-type"></button><label class="take"><input type="checkbox" value="ro-type"><code>ro-type</code><span>357 B</span></label><p class="what">Monospace text types itself, with a caret.</p></li>
+<li class="cell name"><h3>When there is something to measure</h3></li>
+<li class="cell" data-part="ro-bars" data-play="see"><div class="demo" inert aria-hidden="true"><div class="d-bars ro-bars"><i style="height:38%"></i><i style="height:64%"></i><i style="height:52%"></i><i style="height:80%"></i><i style="height:100%"></i></div></div><button type="button" class="play" aria-label="Play ro-bars"></button><label class="take"><input type="checkbox" value="ro-bars"><code>ro-bars</code><span>555 B</span></label><p class="what">The columns of a chart grow from the axis in turn.</p></li>
+<li class="cell" data-part="ro-draw" data-play="see"><div class="demo" inert aria-hidden="true"><svg class="d-line ro-draw" viewBox="0 0 150 70"><path pathLength="1" d="M4 62C26 58 30 30 50 36s20 26 42 8 28-30 54-38"/></svg></div><button type="button" class="play" aria-label="Play ro-draw"></button><label class="take"><input type="checkbox" value="ro-draw"><code>ro-draw</code><span>149 B</span></label><p class="what">A line draws itself.</p></li>
+<li class="cell" data-part="ro-fill" data-play="see"><div class="demo" inert aria-hidden="true"><div class="d-track"><b class="ro-fill" style="width:72%"></b></div></div><button type="button" class="play" aria-label="Play ro-fill"></button><label class="take"><input type="checkbox" value="ro-fill"><code>ro-fill</code><span>167 B</span></label><p class="what">A progress bar fills to its value.</p></li>
+<li class="cell name"><h3>When someone scrolls</h3></li>
+<li class="cell" data-part="ro-tilt" data-play="again"><div class="demo" inert aria-hidden="true"><div class="d-page ro-tilt"><i></i><i></i><i></i></div></div><button type="button" class="play" aria-label="Play ro-tilt"></button><label class="take"><input type="checkbox" value="ro-tilt"><code>ro-tilt</code><span>245 B</span></label><p class="what">A panel lies back in perspective and stands up as you scroll.</p></li>
+<li class="cell" data-part="ro-flood" data-play="again"><div class="demo" inert aria-hidden="true"><div class="d-flood ro-flood" style="--ro-from:#fff6dc;--ro-to:#0f5a5e;--ro-ink:#fff">Good night</div></div><button type="button" class="play" aria-label="Play ro-flood"></button><label class="take"><input type="checkbox" value="ro-flood"><code>ro-flood</code><span>714 B</span></label><p class="what">A circle of color fills the section behind the text as you scroll.</p></li>
+<li class="cell" data-part="ro-nav" data-play="nav"><div class="demo" inert aria-hidden="true"><div class="d-nav ro-nav"><b>Shop</b><span>Bread</span><span>Cake</span></div></div><button type="button" class="play" aria-label="Play ro-nav"></button><label class="take"><input type="checkbox" value="ro-nav"><code>ro-nav</code><span>148 B</span></label><p class="what">The top bar changes tone with the section under it.</p></li>
+<li class="cell name"><h3>When something changes</h3></li>
+<li class="cell" data-part="ro-tabs" data-play="tabs"><div class="demo" inert aria-hidden="true"><div class="d-tabs ro-tabs"><label><input type="radio" name="dt" checked>Day</label><label><input type="radio" name="dt">Week</label><label><input type="radio" name="dt">Year</label></div></div><button type="button" class="play" aria-label="Play ro-tabs"></button><label class="take"><input type="checkbox" value="ro-tabs"><code>ro-tabs</code><span>622 B</span></label><p class="what">A pill slides under the chosen tab.</p></li>
+<li class="cell" data-part="ro-wipe" data-play="wipe"><div class="demo" inert aria-hidden="true"><div class="d-wipe"><div class="ro-wipe">Morning</div><div class="ro-wipe" hidden>Evening</div></div></div><button type="button" class="play" aria-label="Play ro-wipe"></button><label class="take"><input type="checkbox" value="ro-wipe"><code>ro-wipe</code><span>216 B</span></label><p class="what">The next panel wipes over the last when you switch.</p></li>
+<li class="cell" data-part="ro-swap" data-play="on"><div class="demo" inert aria-hidden="true"><span class="d-swap ro-swap"><b>Late</b><b>On time</b></span></div><button type="button" class="play" aria-label="Play ro-swap"></button><label class="take"><input type="checkbox" value="ro-swap"><code>ro-swap</code><span>318 B</span></label><p class="what">One thing turns into another: a failed check into a fixed one, a copy icon into a tick.</p></li>
+<li class="cell name"><h3>When someone points</h3></li>
+<li class="cell" data-part="ro-swing" data-play="on"><div class="demo" inert aria-hidden="true"><div class="d-peg"><svg class="ro-swing" viewBox="0 0 200 300"><use href="#sun"/></svg></div></div><button type="button" class="play" aria-label="Play ro-swing"></button><label class="take"><input type="checkbox" value="ro-swing"><code>ro-swing</code><span>484 B</span></label><p class="what">Something hanging from a peg swings, then settles; it swings again when the pointer reaches its parent, the peg.</p></li>
+<li class="cell" data-part="ro-arrow" data-play="on"><div class="demo" inert aria-hidden="true"><span class="d-btn ro-arrow">Next <span>→</span></span></div><button type="button" class="play" aria-label="Play ro-arrow"></button><label class="take"><input type="checkbox" value="ro-arrow"><code>ro-arrow</code><span>177 B</span></label><p class="what">A button's arrow leans forward on hover.</p></li>
+<li class="cell" data-part="ro-line" data-play="on"><div class="demo" inert aria-hidden="true"><span class="d-link ro-line">Opening hours</span></div><button type="button" class="play" aria-label="Play ro-line"></button><label class="take"><input type="checkbox" value="ro-line"><code>ro-line</code><span>230 B</span></label><p class="what">A link's underline runs across on hover.</p></li>
+<li class="cell" data-part="ro-flip" data-play="on"><div class="demo" inert aria-hidden="true"><div class="d-flip ro-flip"><div>Closed</div><div>Open</div></div></div><button type="button" class="play" aria-label="Play ro-flip"></button><label class="take"><input type="checkbox" value="ro-flip"><code>ro-flip</code><span>340 B</span></label><p class="what">A card turns on its hinge to show its other side.</p></li>
+<li class="cell name"><h3>While someone waits</h3></li>
+<li class="cell" data-part="ro-spin"><div class="demo" inert aria-hidden="true"><i class="d-spin ro-spin"></i></div><label class="take"><input type="checkbox" value="ro-spin"><code>ro-spin</code><span>198 B</span></label><p class="what">A loader turns while work is under way.</p></li>
+<li class="cell" data-part="ro-glow"><div class="demo dark" inert aria-hidden="true"><div class="d-glow ro-glow" style="--ro-light:#f2b430"><svg viewBox="0 0 40 52"><path fill="#fff0bd" d="M20 2a16 16 0 0 1 10 28v8H10v-8A16 16 0 0 1 20 2z"/><path fill="#7d8a8c" d="M11 40h18v5H11zM14 47h12v3H14z"/></svg></div></div><label class="take"><input type="checkbox" value="ro-glow"><code>ro-glow</code><span>317 B</span></label><p class="what">A soft light breathes behind something.</p></li>
+<li class="cell all"><button type="button" class="get r an-fx" id="every" style="background:#fff6dc;color:#2a1a10;justify-content:center">Take them all</button><span class="small ctr">2,252 bytes of CSS and script after gzip</span></li>
+</ul>
+<div class="tally none" id="bench"><span id="tally" role="status"></span><span class="f fw g2"><button type="button" class="get r an-fx" id="none">Put them back</button><button type="button" class="get r an-fx" id="copy" data-copy data-from="#code"><span class="ro-swap"><span>Copy the code</span><span>Copied</span></span></button></span></div>
+<pre class="code" id="code" tabindex="0" role="region" aria-label="The code for the parts you picked" hidden></pre>
+</div>
+</section>
+
+<section class="sec field stopped oh" id="stopped">
+<div class="wrap mx gr g8 half flip">
+<div class="sy5"><h2 class="ro-show">A stopped clock is right twice a day. A stopped page is right all day.</h2>
+<p class="lead">rotor starts from the finished page and only decides how things get there. With no script, on paper, or for someone who asked their device for less motion, everything is in its place. Stop this page and look for what is missing.</p>
+<p><button type="button" class="get r an-fx" id="stop" aria-pressed="false" style="background:#f2b430;color:#0c2b2e">Stop the clock</button></p>
+<p id="missing" role="status" class="lead b"></p></div>
+<div aria-hidden="true"><svg viewBox="30 0 150 282"><g class="cast" transform="translate(16 12)"><path d="M56 18h90v92h-9v136h7v16H58v-16h7V110h-9z"/></g><path fill="var(--red2)" d="M88 0h24v22H88z"/><circle cx="100" cy="8" r="4" fill="var(--rail)"/>
+<path fill="var(--red)" d="M54 18h92v96H54zM64 114h72v136H64zM57 250h86v14H57z"/><path fill="var(--red2)" d="M138 18h8v96h-8zM129 114h7v136h-7zM54 108h92v6H54zM57 259h86v5H57z"/>
+<circle cx="100" cy="63" r="37" fill="#fff"/><circle cx="100" cy="63" r="37" fill="none" stroke="var(--iron)" stroke-width="3"/>
+<g stroke="#0c2b2e" stroke-width="2.5"><path d="M100 31v8" transform="rotate(0 100 63)"/><path d="M100 31v4" transform="rotate(30 100 63)"/><path d="M100 31v4" transform="rotate(60 100 63)"/><path d="M100 31v8" transform="rotate(90 100 63)"/><path d="M100 31v4" transform="rotate(120 100 63)"/><path d="M100 31v4" transform="rotate(150 100 63)"/><path d="M100 31v8" transform="rotate(180 100 63)"/><path d="M100 31v4" transform="rotate(210 100 63)"/><path d="M100 31v4" transform="rotate(240 100 63)"/><path d="M100 31v8" transform="rotate(270 100 63)"/><path d="M100 31v4" transform="rotate(300 100 63)"/><path d="M100 31v4" transform="rotate(330 100 63)"/></g>
+<path stroke="#0c2b2e" stroke-width="4" stroke-linecap="round" class="hh" style="transform:rotate(var(--hh,-55deg))" d="M100 63V44"/><path stroke="#0c2b2e" stroke-width="3" stroke-linecap="round" class="mm" style="transform:rotate(var(--mm,40deg))" d="M100 63V36"/><circle cx="100" cy="63" r="4" fill="#0c2b2e"/>
+<path fill="var(--iron)" d="M76 124h48v114H76z"/>
+<g class="pend"><path stroke="var(--brass)" stroke-width="3" d="M100 124v78"/><circle cx="100" cy="208" r="14" fill="var(--brass)"/><circle cx="96" cy="204" r="5" fill="#fff" opacity=".6"/></g>
+<path fill="#fff" opacity=".18" d="M54 18h5v90h-5zM64 114h4v136h-4z"/></svg></div>
+</div>
+</section>
+
+<section class="sec" id="use">
+<div class="wrap mx gr g8 half">
+<div class="sy5"><h2 class="ro-show">Wind it up.</h2>
+<ol class="mt6">
+<li class="run"><pre>&lt;ul class="ro-cascade"&gt;</pre><p class="small cm mt2">Put a class on the page you already have. It is finished before anything moves.</p></li>
+<li class="run"><pre>node rotor.mjs page.html --write</pre><p class="small cm mt2">It reads the page and writes one style tag, and one short script if a part needs it. The file comes with <a href="https://github.com/hertonwork/rotor/tree/main/skills/rotor/scripts">the skill</a>.</p></li>
+<li class="run"><p class="b">That is all of it.</p><p class="small cm mt2">Nothing to import, nothing to start. Run it again when the page changes.</p></li>
+</ol></div>
+<div class="agent"><pre id="prompt">Set up rotor in this project: npx skills add hertonwork/rotor
+
+1. Read its SKILL.md and its script first, and tell me what they do.
+2. Then look at our page and tell me the three places where motion would help someone follow it.
+3. Add one class to each, run the script with --write, and change nothing else.
+4. Check the page on a phone, on a desktop, and with reduced motion on. Then show me.</pre><button type="button" class="get r mt5 an-fx" data-copy data-from="#prompt"><span class="ro-swap"><span>Copy the prompt</span><span>Copied</span></span></button></div>
+</div>
+</section>
+</main>
+<footer class="wall">
+<div class="wrap mx pt9 pb7"><h2 class="ro-show">Hang the clock back up.</h2></div>
+<div class="shelf"><ul class="wrap mx gr c4"><li><a class="nu" href="https://minim.herton.work/"><svg viewBox="0 0 200 300" class="ro-swing" aria-hidden="true"><use href="#chair"/></svg><b>minim</b><span class="small">Makes your HTML react.</span></a></li><li><a class="nu" href="https://sscss.herton.work/"><svg viewBox="0 0 200 300" class="ro-swing" aria-hidden="true"><use href="#broom"/></svg><b>sscss</b><span class="small">Writes only the CSS you use.</span></a></li><li><a class="nu" href="#top"><i class="back"><svg viewBox="0 0 200 300" class="ro-swing" aria-hidden="true"><use href="#clock"/></svg></i><b>rotor</b><span class="small">Adds motion, one class at a time.</span></a></li><li><a class="nu" href="https://solos.herton.work/"><svg viewBox="0 0 200 300" class="ro-swing" aria-hidden="true"><use href="#sun"/></svg><b>solos</b><span class="small">Serves it all from one file.</span></a></li></ul></div>
+<p class="wrap mx small pt7 pb5 fine">See them together at <a href="https://jeito.dev/">jeito.dev</a>, as skills your coding agent can learn. Designed and built by <a href="https://herton.work/">Herton Fontineli</a>, MIT license.</p>
+<p class="giant ro-letters" aria-hidden="true" data-word="rotor"><span>r</span><span>o</span><span>t</span><span>o</span><span>r</span></p>
+</footer>
+<script>const note="/*! rotor herton.work */",reduced="@media(prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}}",effects={"ro-words":{"css":".ro-words>*{display:inline-block;transform-origin:0 100%;animation:ro-rise .8s cubic-bezier(.2,.8,.2,1) calc(var(--i,0)*70ms) both}","needs":["stagger","rise"]},"ro-letters":{"css":".ro-letters{overflow:clip}.ro-letters>*{display:inline-block;transition:transform .9s cubic-bezier(.2,.8,.2,1) calc(var(--i,0)*45ms)}@media screen{.ro-w.ro-letters>*{transform:translateY(105%);transition:none}}","needs":["stagger"],"js":["see"]},"ro-show":{"css":".ro-show{transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1)}@media screen{.ro-w.ro-show{opacity:0;transform:translateY(min(28px,50%));transition:none}}","js":["see"]},"ro-cascade":{"css":".ro-cascade>*{transition:opacity .5s calc(var(--i,0)*110ms),transform .7s cubic-bezier(.2,.8,.2,1) calc(var(--i,0)*110ms)}@media screen{.ro-w.ro-cascade>*{opacity:0;transform:translateY(16px);transition:none}}","needs":["stagger"],"js":["see"]},"ro-pop":{"css":".ro-pop{transition:transform .45s cubic-bezier(.3,1.6,.5,1) var(--ro-delay,.5s)}@media screen{.ro-w.ro-pop,.ro-w .ro-pop{transform:scale(0);transition:none}}","js":["see"]},"ro-tilt":{"css":"@supports(animation-timeline:view()){.ro-tilt{transform-origin:50% 100%;animation:ro-tilt linear both;animation-timeline:view();animation-range:entry 0% cover 42%}}@keyframes ro-tilt{from{transform:perspective(1100px) rotateX(26deg) scale(.93)}}"},"ro-flood":{"css":".ro-flood{position:relative;isolation:isolate;overflow:clip;color:var(--ro-ink);background:var(--ro-to)}@supports(animation-timeline:view()){.ro-flood{background:var(--ro-from);view-timeline:--ro-flood;animation:ro-flood-ink linear both;animation-timeline:--ro-flood;animation-range:contain 0% contain 75%}.ro-flood::before{content:\"\";display:block;position:sticky;top:0;z-index:-1;height:100vh;margin-bottom:-100vh;background:var(--ro-to);animation:ro-flood linear both;animation-timeline:--ro-flood;animation-range:contain 0% contain 75%}}@keyframes ro-flood{from{clip-path:circle(0 at 50% 100%)}to{clip-path:circle(205vh at 50% 100%)}}@keyframes ro-flood-ink{0%,25%{color:var(--ink)}29%,to{color:var(--ro-ink)}}"},"ro-wipe":{"css":".ro-wipe{grid-area:1/1;z-index:1;clip-path:inset(0);transition:clip-path .65s cubic-bezier(.2,.8,.2,1),display .65s allow-discrete;@starting-style{clip-path:inset(0 0 0 100%)}}.ro-wipe[hidden]{z-index:0;display:none}"},"ro-tabs":{"css":".ro-tabs{position:relative;isolation:isolate;anchor-scope:--ro-tab}.ro-tabs>:is(:has(:checked),[aria-selected=true],[aria-pressed=true]){anchor-name:--ro-tab;background:var(--ro-pill,var(--bg));border-radius:var(--r)}@supports(anchor-name:--a){.ro-tabs>*{background:none!important}.ro-tabs::before{content:\"\";position:absolute;z-index:-1;position-anchor:--ro-tab;left:anchor(left);top:anchor(top);width:anchor-size(width);height:anchor-size(height);background:var(--ro-pill,var(--bg));border-radius:var(--r);transition:left .4s cubic-bezier(.2,.8,.2,1),top .4s cubic-bezier(.2,.8,.2,1),width .4s cubic-bezier(.2,.8,.2,1)}}"},"ro-swap":{"css":".ro-swap{display:inline-grid;overflow:clip}.ro-swap>*{grid-area:1/1;transition:opacity .25s,transform .45s cubic-bezier(.2,.8,.2,1),visibility .25s}.ro-swap:not(.ro-on)>:last-child{opacity:0;visibility:hidden;transform:translateY(70%)}.ro-swap.ro-on>:first-child{opacity:0;visibility:hidden;transform:translateY(-70%)}"},"ro-bars":{"css":".ro-bars>*{transform-origin:50% 100%;transition:transform .8s cubic-bezier(.2,.8,.2,1) calc(var(--i,0)*70ms)}@media screen{.ro-w.ro-bars>*{transform:scaleY(0);transition:none}}","needs":["stagger"],"js":["see"]},"ro-draw":{"css":".ro-draw>path{stroke-dasharray:1;transition:stroke-dashoffset 1.4s ease-in-out}@media screen{.ro-w.ro-draw>path{stroke-dashoffset:1;transition:none}}","js":["see"]},"ro-fill":{"css":".ro-fill{clip-path:inset(0);transition:clip-path 1.1s cubic-bezier(.2,.8,.2,1)}@media screen{.ro-w.ro-fill,.ro-w .ro-fill{clip-path:inset(0 100% 0 0);transition:none}}","js":["see"]},"ro-type":{"css":".ro-type{display:inline-block;overflow:clip;white-space:pre;vertical-align:bottom;box-sizing:content-box;width:calc(var(--n)*1ch);border-right:.12em solid;transition:width calc(var(--n)*48ms) steps(var(--n)) .2s;animation:ro-caret 1s steps(1) 8}@media screen{.ro-w.ro-type,.ro-w .ro-type{width:0;transition:none}}@keyframes ro-caret{50%{border-color:#0000}}","js":["see"]},"ro-spin":{"css":".ro-spin{display:inline-block;width:1em;height:1em;border-radius:50%;border:.16em solid;border-right-color:#0000;animation:ro-spin .8s linear infinite}@keyframes ro-spin{to{transform:rotate(1turn)}}"},"ro-flip":{"css":".ro-flip{display:grid;perspective:900px}.ro-flip>*{grid-area:1/1;backface-visibility:hidden;transition:transform .7s cubic-bezier(.2,.8,.2,1)}.ro-flip>:last-child{transform:rotateY(-180deg)}.ro-flip:is(:hover,:focus-visible,.ro-on)>:first-child{transform:rotateY(180deg)}.ro-flip:is(:hover,:focus-visible,.ro-on)>:last-child{transform:none}"},"ro-glow":{"css":".ro-glow{position:relative;isolation:isolate}.ro-glow::before{content:\"\";position:absolute;z-index:-1;inset:-40%;pointer-events:none;background:radial-gradient(closest-side,var(--ro-light,var(--acc)),#0000);animation:ro-glow 5s ease-in-out infinite alternate}@keyframes ro-glow{from{opacity:.55;transform:scale(.92)}}"},"ro-nav":{"css":".ro-nav{position:sticky;top:0;z-index:9;color:var(--ro-nav-ink,var(--ink));background:var(--ro-nav,var(--bg));transition:background .35s,color .35s}","js":["nav"]},"ro-swing":{"css":".ro-swing{transform-origin:50% 0;animation:ro-swing 2.6s ease-out both}:is(:hover,:focus-visible)>.ro-swing,.ro-swing.ro-on{animation-name:ro-swing,ro-swing-again}@keyframes ro-swing{0%{transform:rotate(7deg)}20%{transform:rotate(-5deg)}40%{transform:rotate(3.2deg)}60%{transform:rotate(-1.8deg)}80%{transform:rotate(.7deg)}to{transform:none}}@keyframes ro-swing-again{15%{transform:rotate(-5deg)}35%{transform:rotate(3.6deg)}55%{transform:rotate(-2.2deg)}78%{transform:rotate(1deg)}}"},"ro-arrow":{"css":".ro-arrow>:last-child{display:inline-block;transition:transform .25s cubic-bezier(.2,.8,.2,1)}.ro-arrow:is(:hover,:focus-visible,.ro-on)>:last-child{transform:translateX(.25em)}"},"ro-line":{"css":".ro-line{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .3s cubic-bezier(.2,.8,.2,1)}.ro-line:is(:hover,:focus-visible,.ro-on){background-size:100% 2px}"}},scripts={"see":{"js":"matchMedia(\"(prefers-reduced-motion:reduce)\").matches||(o=>{for(const e of document.querySelectorAll(\"%Q\"))o.observe(e)})(new IntersectionObserver((r,o)=>{for(const{target:e,isIntersecting:v,boundingClientRect:b}of r)v?(e.classList.remove(\"ro-w\"),o.unobserve(e)):(b.top>0||!b.height)&&e.classList.add(\"ro-w\")},{rootMargin:\"0px 0px -24px\"}))"},"copy":{"js":"addEventListener(\"click\",async e=>{const b=e.target.closest?.(\"[data-copy]\");if(b)try{await navigator.clipboard.writeText(b.dataset.copy||document.querySelector(b.dataset.from).textContent);const c=b.querySelector(\".ro-swap\")||b;c.classList.add(\"ro-on\");setTimeout(()=>c.classList.remove(\"ro-on\"),1600)}catch{}})"},"nav":{"js":"(n=>{const o=new IntersectionObserver(r=>{for(const x of r)if(x.isIntersecting)n.dataset.tone=x.target.dataset.tone},{rootMargin:\"-32px 0px -94%\"});for(const s of document.querySelectorAll(\"section[data-tone],footer[data-tone]\"))o.observe(s)})(document.querySelector(\".ro-nav\"))"},"scene":{"js":"for(const s of document.querySelectorAll(\"[data-scene]\")){let t=0,on=0,hold=matchMedia(\"(prefers-reduced-motion:reduce)\").matches;const k=[...s.querySelectorAll(\"[data-at]\")],end=Math.max(...k.map(e=>+e.dataset.at))+3,p=s.querySelector(\"[data-pause]\"),draw=()=>{for(const e of k){const a=+e.dataset.at;e.classList.toggle(\"ro-w\",t<a);e.classList.toggle(\"ro-now\",t===a);e.classList.toggle(\"ro-on\",t>a)}};if(hold){t=end;draw()}new IntersectionObserver(r=>{on=r.at(-1).isIntersecting;if(!on&&!hold){t=0;draw()}}).observe(s);if(p){p.hidden=hold;p.onclick=()=>{hold=!hold;p.setAttribute(\"aria-pressed\",hold)}}setInterval(()=>{if(on&&!hold){t=t>=end?0:t+1;draw()}},+s.dataset.scene||900)}"}},shared={stagger:(cls) => Array.from({ length: 11 }, (_, i) =>
+`:is(${cls.map((c) => '.' + c).join()})>:nth-child(${i + 2}){--i:${i + 1}}`).join(''),rise:() => '@keyframes ro-rise{from{transform:translateY(.55em) rotate(5deg)}}'},minify=(css)=>css.replace(/\s*\n\s*/g,"");
+function cssFor(names, { motionQuery = true } = {}) {
+const unknown = names.filter((n) => !effects[n]);
+if (unknown.length) throw new Error(`no such effect: ${unknown.join(', ')}`);
+if (!names.length) return '';
+const need = {};
+for (const n of names) for (const s of effects[n].needs || []) (need[s] ||= []).push(n);
+return minify(Object.entries(need).map(([s, users]) => shared[s](users)).join('') + names.map((n) => effects[n].css).join('') + (motionQuery ? reduced : ''));
+}
+function jsFor(names, extra = []) {
+const parts = new Set([...names.flatMap((n) => effects[n].js || []), ...extra]);
+const q = names.filter((n) => effects[n].js?.includes('see'))// things with data-at belong to a scene, which times them itself
+.map((n) => `.${n}:not([data-at])`).join();
+return [...parts].map((p) => scripts[p].js.replace('%Q', q)).join(';');
+}
+const $ = (id) => document.getElementById(id), root = document.documentElement, less = matchMedia('(prefers-reduced-motion:reduce)');
+const still = () => less.matches || root.classList.contains('still');
+const END = 1500, stage = $('stage'), acts = [...stage.querySelectorAll('[data-at]')], time = $('time'), hand = $('hand'), face = $('face'), rows = $('rows');
+let anims = [], t = END, raw = END, run = 0, from = null;
+const say = (s) => { $('say').textContent = s; };
+const show = (ms) => {
+t = Math.max(0, Math.min(END, ms));
+for (const a of anims) a.currentTime = t;
+time.value = t; time.setAttribute('aria-valuetext', `${(t / 1000).toFixed(2)} seconds`);
+hand.style.transform = `rotate(${t / END * 360}deg)`; $('now').textContent = `${(t / 1000).toFixed(2)} s`; rows.style.setProperty('--t', t / END);
+for (const li of rows.children) li.classList.toggle('on', t >= li.first && t < li.last);
+};
+const wind = () => {
+for (const a of anims) if (a instanceof CSSTransition) a.cancel();
+if (still()) { anims = []; return; }
+for (const e of acts) e.classList.add('ro-w');
+void stage.offsetWidth;
+for (const e of acts) e.classList.remove('ro-w');
+anims = stage.getAnimations({ subtree: true });
+for (const a of anims) a.pause();
+rows.replaceChildren(...acts.map((e) => {
+const li = document.createElement('li'), name = [...e.classList].find((c) => c.startsWith('ro-')), legs = new Map();
+for (const a of anims) {
+const target = a.effect.target, { delay, duration } = a.effect.getComputedTiming();
+if (a.animationName === 'ro-caret' || target.closest('[data-at]') !== e) continue;
+const [s, f] = legs.get(target) || [delay, 0]; legs.set(target, [Math.min(s, delay), Math.max(f, delay + duration)]);
+}
+const all = [...legs.values()]; li.first = Math.min(...all.map((x) => x[0])); li.last = Math.max(...all.map((x) => x[1]));
+li.innerHTML = `<code>${name}</code><span>${all.map(([s, f]) => `<i style="margin-left:${s / END * 100}%;width:${(f - s) / END * 100}%"></i>`).join('')}</span>`;
+li.onpointerenter = () => e.classList.add('lit'); li.onpointerleave = () => e.classList.remove('lit');
+return li;
+}));
+};
+const stop = () => { cancelAnimationFrame(run); run = 0; };
+const play = (rate) => {
+stop(); if (still()) return say(less.matches ? 'Your device asks for less motion, so everything here is already in place.' : 'The clock is stopped, so everything here is already in place. The button to start it again is further down.');
+show(0);
+let last = performance.now();
+const step = (now) => { show(t + (now - last) * rate); last = now; if (t < END) run = requestAnimationFrame(step); };
+run = requestAnimationFrame(step);
+};
+const angle = (e) => { const b = face.getBoundingClientRect(); return (Math.atan2(e.clientX - b.x - b.width / 2, b.y + b.height / 2 - e.clientY) / Math.PI * 180 + 360) % 360; };
+face.onpointerdown = (e) => {
+if (still()) return play(1);
+stop(); face.setPointerCapture(e.pointerId); from = angle(e); raw = from / 360 * END; show(raw); e.preventDefault(); time.focus({ preventScroll: true });
+};
+face.onpointermove = (e) => {
+if (from === null) return;
+const a = angle(e); let d = a - from; d -= Math.round(d / 360) * 360; from = a; raw += d / 360 * END; show(raw);
+};
+face.onpointerup = face.onpointercancel = () => { from = null; };
+time.oninput = () => { stop(); if (still()) return show(END); show(+time.value); };
+$('play').onclick = () => play(1); $('slow').onclick = () => play(.2);
+wind(); show(END);
+new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); if (!still()) { show(0); setTimeout(() => t === 0 && from === null && play(1), 350); } } }, { threshold: .35 }).observe(stage);
+const parts = $('parts');
+const again = {
+see: (e) => { e.classList.add('ro-w'); void e.offsetWidth; e.classList.remove('ro-w'); },
+again: (e) => { for (const a of e.getAnimations({ subtree: true })) { a.cancel(); a.play(); } },
+on: (e) => { e.classList.add('ro-on'); clearTimeout(e.off); e.off = setTimeout(() => e.classList.remove('ro-on'), 1500); },
+tabs: (e) => { const r = [...e.querySelectorAll('input')], i = r.findIndex((x) => x.checked); r[(i + 1) % r.length].checked = true; },
+wipe: (e) => { const [a, b] = e.children; a.hidden = !a.hidden; b.hidden = !a.hidden; },
+nav: (e) => e.classList.toggle('night'),
+};
+const go = (cell) => { const kind = cell?.dataset.play; if (kind) again[kind](kind === 'wipe' ? cell.querySelector('.d-wipe') : cell.querySelector(`.${cell.dataset.part}`)); };
+parts.addEventListener('click', (e) => { if (e.target.closest('.play')) go(e.target.closest('.cell')); });
+for (const b of parts.querySelectorAll('.play')) b.onpointerenter = (e) => { if (e.pointerType === 'mouse') go(b.closest('.cell')); };
+const n = (x) => x.toLocaleString('en-US'), boxes = [...parts.querySelectorAll('input[value]')];
+const pick = async () => {
+const names = boxes.filter((b) => b.checked).map((b) => b.value), none = !names.length;
+$('bench').classList.toggle('none', none); $('code').hidden = none;
+if (none) return;
+const css = note + cssFor(names), js = jsFor(names), code = `<style>${css}</style>${js ? `\n<script>${js}</` + 'script>' : ''}`;
+$('code').textContent = code;
+const gz = (await new Response(new Blob([code]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()).byteLength;
+$('tally').textContent = `${names.length} ${names.length === 1 ? 'part' : 'parts'}: ${n(gz)} bytes after gzip, ${js ? 'script included' : 'no script'}.`;
+};
+parts.addEventListener('change', pick);
+$('none').onclick = () => { for (const b of boxes) b.checked = false; pick(); };
+$('every').onclick = () => { for (const b of boxes) b.checked = true; pick(); };
+const tick = () => { if (still()) return; const d = new Date(), m = d.getMinutes() + d.getSeconds() / 60; root.style.setProperty('--mm', `${m * 6}deg`); root.style.setProperty('--hh', `${(d.getHours() % 12 + m / 60) * 30}deg`); };
+tick(); setInterval(tick, 1000);
+$('stop').onclick = () => {
+const on = root.classList.toggle('still'), at = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+$('stop').setAttribute('aria-pressed', on); $('stop').textContent = on ? 'Start it again' : 'Stop the clock';
+$('missing').textContent = on ? `Stopped at ${at}. Nothing on this page moves now, and nothing is missing.` : '';
+stop(); wind(); show(END); tick();
+};</script>
+<script data-rotor>matchMedia("(prefers-reduced-motion:reduce)").matches||(o=>{for(const e of document.querySelectorAll(".ro-letters:not([data-at]),.ro-show:not([data-at]),.ro-cascade:not([data-at]),.ro-pop:not([data-at]),.ro-bars:not([data-at]),.ro-draw:not([data-at]),.ro-fill:not([data-at]),.ro-type:not([data-at])"))o.observe(e)})(new IntersectionObserver((r,o)=>{for(const{target:e,isIntersecting:v,boundingClientRect:b}of r)v?(e.classList.remove("ro-w"),o.unobserve(e)):(b.top>0||!b.height)&&e.classList.add("ro-w")},{rootMargin:"0px 0px -24px"}));(n=>{const o=new IntersectionObserver(r=>{for(const x of r)if(x.isIntersecting)n.dataset.tone=x.target.dataset.tone},{rootMargin:"-32px 0px -94%"});for(const s of document.querySelectorAll("section[data-tone],footer[data-tone]"))o.observe(s)})(document.querySelector(".ro-nav"));addEventListener("click",async e=>{const b=e.target.closest?.("[data-copy]");if(b)try{await navigator.clipboard.writeText(b.dataset.copy||document.querySelector(b.dataset.from).textContent);const c=b.querySelector(".ro-swap")||b;c.classList.add("ro-on");setTimeout(()=>c.classList.remove("ro-on"),1600)}catch{}})</script>
+</body>
+</html>

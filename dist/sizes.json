@@ -6,19 +6,19 @@
     },
     "ro-letters": {
       "css": 622,
-      "js": 351
+      "js": 364
     },
     "ro-show": {
       "css": 162,
-      "js": 348
+      "js": 361
     },
     "ro-cascade": {
       "css": 621,
-      "js": 351
+      "js": 364
     },
     "ro-pop": {
       "css": 157,
-      "js": 347
+      "js": 360
     },
     "ro-tilt": {
       "css": 245,
@@ -42,19 +42,19 @@
     },
     "ro-bars": {
       "css": 555,
-      "js": 348
+      "js": 361
     },
     "ro-draw": {
       "css": 149,
-      "js": 348
+      "js": 361
     },
     "ro-fill": {
       "css": 167,
-      "js": 348
+      "js": 361
     },
     "ro-type": {
       "css": 357,
-      "js": 348
+      "js": 361
     },
     "ro-spin": {
       "css": 198,
@@ -88,7 +88,7 @@
   "all": {
     "css": 6743,
     "cssGzip": 1905,
-    "js": 1795,
-    "jsGzip": 782
+    "js": 1808,
+    "jsGzip": 793
   }
 }

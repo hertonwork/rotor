@@ -6,7 +6,7 @@
   "author": "Herton Fontineli",
   "license": "MIT",
   "repository": { "type": "git", "url": "git+https://github.com/hertonwork/rotor.git" },
-  "homepage": "https://github.com/hertonwork/rotor#readme",
+  "homepage": "https://rotor.herton.work/",
   "bin": { "rotor": "bin/rotor.mjs" },
   "exports": {
     ".": "./src/generate.mjs",
@@ -15,6 +15,11 @@
     "./*.js": "./dist/*.js"
   },
   "files": ["src", "bin", "dist"],
-  "scripts": { "build": "node build.mjs", "test": "node build.mjs && node --test test/*.test.mjs" },
+  "scripts": {
+    "build": "node build.mjs && node docs/build-page.mjs",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "test:browser": "node test/browser.mjs"
+  },
+  "publishConfig": { "access": "public" },
   "engines": { "node": ">=20" }
 }
