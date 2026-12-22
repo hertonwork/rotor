@@ -1,0 +1,1 @@
+(n=>{const o=new IntersectionObserver(r=>{for(const x of r)if(x.isIntersecting)n.dataset.tone=x.target.dataset.tone},{rootMargin:"-32px 0px -94%"});for(const s of document.querySelectorAll("section[data-tone],footer[data-tone]"))o.observe(s)})(document.querySelector(".ro-nav"))

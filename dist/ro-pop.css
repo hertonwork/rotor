@@ -1,0 +1,1 @@
+.ro-pop{transition:transform .45s cubic-bezier(.3,1.6,.5,1) var(--ro-delay,.5s)}@media screen{.ro-w.ro-pop,.ro-w .ro-pop{transform:scale(0)}}@media(prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}}

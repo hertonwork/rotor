@@ -1,0 +1,20 @@
+{
+  "name": "@labs_kai/rotor",
+  "version": "0.1.0",
+  "description": "Motion for web pages, one class per effect. A page carries only the effects it uses.",
+  "type": "module",
+  "author": "Herton Fontineli",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/hertonwork/rotor.git" },
+  "homepage": "https://github.com/hertonwork/rotor#readme",
+  "bin": { "rotor": "bin/rotor.mjs" },
+  "exports": {
+    ".": "./src/generate.mjs",
+    "./effects": "./src/effects.mjs",
+    "./*.css": "./dist/*.css",
+    "./*.js": "./dist/*.js"
+  },
+  "files": ["src", "bin", "dist"],
+  "scripts": { "build": "node build.mjs", "test": "node build.mjs && node --test test/*.test.mjs" },
+  "engines": { "node": ">=20" }
+}

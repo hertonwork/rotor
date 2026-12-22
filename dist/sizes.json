@@ -1,0 +1,94 @@
+{
+  "effects": {
+    "ro-words": {
+      "css": 587,
+      "js": 0
+    },
+    "ro-letters": {
+      "css": 606,
+      "js": 351
+    },
+    "ro-show": {
+      "css": 137,
+      "js": 348
+    },
+    "ro-cascade": {
+      "css": 605,
+      "js": 351
+    },
+    "ro-pop": {
+      "css": 141,
+      "js": 347
+    },
+    "ro-tilt": {
+      "css": 245,
+      "js": 0
+    },
+    "ro-flood": {
+      "css": 714,
+      "js": 0
+    },
+    "ro-wipe": {
+      "css": 216,
+      "js": 0
+    },
+    "ro-tabs": {
+      "css": 622,
+      "js": 0
+    },
+    "ro-swap": {
+      "css": 318,
+      "js": 0
+    },
+    "ro-bars": {
+      "css": 539,
+      "js": 348
+    },
+    "ro-draw": {
+      "css": 133,
+      "js": 348
+    },
+    "ro-fill": {
+      "css": 147,
+      "js": 348
+    },
+    "ro-type": {
+      "css": 341,
+      "js": 348
+    },
+    "ro-spin": {
+      "css": 198,
+      "js": 0
+    },
+    "ro-flip": {
+      "css": 340,
+      "js": 0
+    },
+    "ro-glow": {
+      "css": 317,
+      "js": 0
+    },
+    "ro-nav": {
+      "css": 148,
+      "js": 278
+    },
+    "ro-swing": {
+      "css": 463,
+      "js": 0
+    },
+    "ro-arrow": {
+      "css": 170,
+      "js": 0
+    },
+    "ro-line": {
+      "css": 223,
+      "js": 0
+    }
+  },
+  "all": {
+    "css": 6567,
+    "cssGzip": 1885,
+    "js": 1795,
+    "jsGzip": 782
+  }
+}

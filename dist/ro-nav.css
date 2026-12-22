@@ -1,0 +1,1 @@
+.ro-nav{position:sticky;top:0;z-index:9;color:var(--ro-nav-ink,var(--ink));background:var(--ro-nav,var(--bg));transition:background .35s,color .35s}@media(prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}}

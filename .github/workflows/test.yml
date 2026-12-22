@@ -1,0 +1,21 @@
+# Builds, tests, and fails when the committed dist/ or the skill's script is out of date.
+name: test
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with: { node-version: 22 }
+      - run: npm test
+      - name: Built files match the source
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git status --short
+            echo "::error::npm run build changed committed files. Run it locally and commit the result."
+            exit 1
+          fi

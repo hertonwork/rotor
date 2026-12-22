@@ -1,0 +1,1 @@
+addEventListener("click",async e=>{const b=e.target.closest?.("[data-copy]");if(b)try{await navigator.clipboard.writeText(b.dataset.copy||document.querySelector(b.dataset.from).textContent);const c=b.querySelector(".ro-swap")||b;c.classList.add("ro-on");setTimeout(()=>c.classList.remove("ro-on"),1600)}catch{}})
