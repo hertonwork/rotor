@@ -1,6 +1,7 @@
-// Opens the built site in headless Chromium and uses it the way a visitor does.  npm run test:browser
-// Needs playwright with a Chromium: npm i --no-save playwright && npx playwright install chromium. Run `npm run build` first.
-import { chromium } from 'playwright';
+// Opens the built site in a browser and uses it the way a visitor does.  npm run test:browser
+// Needs playwright: npm i --no-save playwright && npx playwright install chromium. Run `npm run build` first.
+// BROWSER=firefox or BROWSER=webkit, Safari's engine, runs the same checks there.
+import * as playwright from 'playwright';
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { cssFor, jsFor, note } from '../src/generate.mjs';
@@ -15,13 +16,15 @@ const url = `http://localhost:${srv.address().port}/`;
 
 let failed = 0, n = 0;
 const check = (name, ok, extra = '') => { n++; console.log(`${ok ? 'ok' : 'FAIL'} ${n} - ${name}${extra ? ` (${extra})` : ''}`); if (!ok) failed++; };
-const browser = await chromium.launch();
+const browser = await playwright[process.env.BROWSER || 'chromium'].launch();
 const open = async (options, at = url) => {
   const page = await browser.newPage(options), errors = [];
   page.on('pageerror', (e) => errors.push(e.message)); page.on('console', (m) => m.type() === 'error' && errors.push(m.text())); page.on('request', (r) => { if (r.url() !== at) errors.push(`request: ${r.url()}`); });
   await page.goto(at); return { page, errors };
 };
 const now = async (page) => parseFloat(await page.textContent('#now'));
+// what is on the move: stopped parts keep animations of a hundredth of a millisecond, and Firefox and Safari list the ones that wait off screen
+const moving = (p) => p.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running' && !(a.effect.getComputedTiming().duration <= 1)).length);
 const lift = (page) => page.evaluate(() => [...document.querySelectorAll('.s-h span')].map((e) => new DOMMatrix(getComputedStyle(e).transform).f));
 try {
   for (const [name, width, colorScheme] of [['desktop', 1280, 'light'], ['phone', 390, 'light'], ['dark', 1280, 'dark']]) {
@@ -60,15 +63,15 @@ try {
   await page.click('#none'); await page.waitForTimeout(500); check('drawer: put them back', !(await page.locator('#code').isVisible()) && !(await page.locator('#bench').isVisible()));
   await page.click('.play[aria-label="Play ro-swap"]'); check('drawer: touching a part plays it', await page.evaluate(() => document.querySelector('[data-part="ro-swap"] .ro-swap').classList.contains('ro-on')));
 
-  await page.click('#stop'); await page.waitForTimeout(700);   // what was already on its way arrives
-  check('stopped: nothing moves and nothing is missing', await page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').length === 0 && [...document.querySelectorAll('.s-h span')].every((e) => getComputedStyle(e).transform === 'none' || new DOMMatrix(getComputedStyle(e).transform).isIdentity)) && /nothing is missing/.test(await page.textContent('#missing')));
+  await page.click('#stop'); await page.waitForTimeout(1200);   // what was already on its way arrives
+  check('stopped: nothing moves and nothing is missing', (await moving(page)) === 0 && await page.evaluate(() => [...document.querySelectorAll('.s-h span')].every((e) => getComputedStyle(e).transform === 'none' || new DOMMatrix(getComputedStyle(e).transform).isIdentity)) && /nothing is missing/.test(await page.textContent('#missing')));
   await page.click('#stop'); await page.click('#play'); await page.waitForTimeout(500);
   check('stopped: and it starts again', (await now(page)) > 0 && (await now(page)) < 1.5);
   check('no errors after all of that', errors.length === 0, errors.join('; '));
   await page.close();
 
   const calm = await open({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' }); await calm.page.waitForTimeout(500);
-  check('reduced motion: finished from the start', (await now(calm.page)) === 1.5 && await calm.page.evaluate(() => document.getAnimations().every((a) => a.playState !== 'running')));
+  check('reduced motion: finished from the start', (await now(calm.page)) === 1.5 && (await moving(calm.page)) === 0);
   await calm.page.close();
 
   const late = await open({ viewport: { width: 1000, height: 700 } }, `${url}skipped`); await late.page.waitForTimeout(200);

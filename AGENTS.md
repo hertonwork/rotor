@@ -31,7 +31,7 @@ npx skills add hertonwork/rotor
 ```sh
 npm run build          # dist/, the skill's script, the effect lists in README.md and SKILL.md, and the site
 npm test               # builds, then runs the tests
-npm run test:browser   # uses the site in a browser (npm i --no-save playwright && npx playwright install chromium)
+npm run test:browser   # uses the site in a browser (npm i --no-save playwright && npx playwright install chromium); BROWSER=firefox or webkit too
 ```
 
 There is nothing to install for the build and the tests: Node 20 or newer is enough.
