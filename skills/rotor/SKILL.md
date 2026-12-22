@@ -66,8 +66,8 @@ metadata:
   `<div class="ro-glow" style="--ro-light:#fc6">…</div>`
 - `ro-nav`: the top bar changes tone with the section under it
   `<header class="ro-nav">…</header> <section data-tone="dark">…</section>`
-- `ro-swing`: something hanging from a peg swings, then settles
-  `<div class="ro-swing">…</div>`
+- `ro-swing`: something hanging from a peg swings, then settles; it swings again when the pointer reaches its parent, the peg
+  `<div><div class="ro-swing">…</div></div>`
 - `ro-arrow`: a button's arrow leans forward on hover
   `<a class="ro-arrow">Go <span>→</span></a>`
 - `ro-line`: a link's underline runs across on hover

@@ -23,6 +23,7 @@ With a bundler, import single files instead: `dist/ro-tilt.css`, `dist/ro-bars.c
 
 - **Finished is the default.** Without JavaScript, in print, or for someone who asks for less motion, everything is in place.
 - **Most effects are CSS only.** Those marked `see` share one small script that holds them until they scroll into view.
+- **One thing takes the pointer.** `ro-flip`, `ro-arrow` and `ro-line` answer hover and keyboard focus on themselves, `ro-swing` on its parent, which keeps still. To play one from a larger card, turn `ro-on` on and off from the card.
 - **Older browsers lose the movement, never the content.** `ro-tilt`, `ro-flood` and the sliding pill in `ro-tabs` need scroll timelines or anchor positioning.
 
 ## Effects
@@ -31,26 +32,26 @@ With a bundler, import single files instead: `dist/ro-tilt.css`, `dist/ro-bars.c
 | class | what it does | CSS bytes | script |
 |---|---|---|---|
 | `ro-words` | headline words rise into place, one after another, on load | 587 |  |
-| `ro-letters` | giant letters climb up from behind an edge | 606 | see |
-| `ro-show` | a block fades and slides in when you reach it | 137 | see |
-| `ro-cascade` | the rows of a list arrive one by one | 605 | see |
-| `ro-pop` | a badge or chart label pops out, slightly late | 141 | see |
+| `ro-letters` | giant letters climb up from behind an edge | 622 | see |
+| `ro-show` | a block fades and slides in when you reach it | 162 | see |
+| `ro-cascade` | the rows of a list arrive one by one | 621 | see |
+| `ro-pop` | a badge or chart label pops out, slightly late | 157 | see |
 | `ro-tilt` | a panel lies back in perspective and stands up as you scroll | 245 |  |
 | `ro-flood` | a circle of color fills the section behind the text as you scroll | 714 |  |
 | `ro-wipe` | the next panel wipes over the last when you switch | 216 |  |
 | `ro-tabs` | a pill slides under the chosen tab | 622 |  |
 | `ro-swap` | one thing turns into another: a failed check into a fixed one, a copy icon into a tick | 318 |  |
-| `ro-bars` | the columns of a chart grow from the axis in turn | 539 | see |
-| `ro-draw` | a line draws itself | 133 | see |
-| `ro-fill` | a progress bar fills to its value | 147 | see |
-| `ro-type` | monospace text types itself, with a caret | 341 | see |
+| `ro-bars` | the columns of a chart grow from the axis in turn | 555 | see |
+| `ro-draw` | a line draws itself | 149 | see |
+| `ro-fill` | a progress bar fills to its value | 167 | see |
+| `ro-type` | monospace text types itself, with a caret | 357 | see |
 | `ro-spin` | a loader turns while work is under way | 198 |  |
 | `ro-flip` | a card turns on its hinge to show its other side | 340 |  |
 | `ro-glow` | a soft light breathes behind something | 317 |  |
 | `ro-nav` | the top bar changes tone with the section under it | 148 | nav |
-| `ro-swing` | something hanging from a peg swings, then settles | 463 |  |
-| `ro-arrow` | a button's arrow leans forward on hover | 170 |  |
-| `ro-line` | a link's underline runs across on hover | 223 |  |
+| `ro-swing` | something hanging from a peg swings, then settles; it swings again when the pointer reaches its parent, the peg | 484 |  |
+| `ro-arrow` | a button's arrow leans forward on hover | 177 |  |
+| `ro-line` | a link's underline runs across on hover | 230 |  |
 <!-- /effects -->
 
 Two more scripts belong to attributes: `data-copy="text"` copies on click and shows a tick (`data-copy data-from="#id"` copies what that element says), and `data-scene="900"` plays children marked `data-at="1"`, `data-at="2"` in turn, with a pause button marked `data-pause`.

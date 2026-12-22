@@ -5,19 +5,19 @@
       "js": 0
     },
     "ro-letters": {
-      "css": 606,
+      "css": 622,
       "js": 351
     },
     "ro-show": {
-      "css": 137,
+      "css": 162,
       "js": 348
     },
     "ro-cascade": {
-      "css": 605,
+      "css": 621,
       "js": 351
     },
     "ro-pop": {
-      "css": 141,
+      "css": 157,
       "js": 347
     },
     "ro-tilt": {
@@ -41,19 +41,19 @@
       "js": 0
     },
     "ro-bars": {
-      "css": 539,
+      "css": 555,
       "js": 348
     },
     "ro-draw": {
-      "css": 133,
+      "css": 149,
       "js": 348
     },
     "ro-fill": {
-      "css": 147,
+      "css": 167,
       "js": 348
     },
     "ro-type": {
-      "css": 341,
+      "css": 357,
       "js": 348
     },
     "ro-spin": {
@@ -73,21 +73,21 @@
       "js": 278
     },
     "ro-swing": {
-      "css": 463,
+      "css": 484,
       "js": 0
     },
     "ro-arrow": {
-      "css": 170,
+      "css": 177,
       "js": 0
     },
     "ro-line": {
-      "css": 223,
+      "css": 230,
       "js": 0
     }
   },
   "all": {
-    "css": 6567,
-    "cssGzip": 1885,
+    "css": 6743,
+    "cssGzip": 1905,
     "js": 1795,
     "jsGzip": 782
   }

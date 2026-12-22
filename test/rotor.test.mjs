@@ -29,6 +29,17 @@ test('every effect builds alone, respects reduced motion and has balanced braces
 test('waiting states apply on screen only, so print is complete', () => {
   for (const [n, e] of Object.entries(effects)) if (e.css.includes('.ro-w')) assert.ok(e.css.indexOf('@media screen') < e.css.indexOf('.ro-w'), n);
 });
+test('waiting is set at once: only the arrival is animated, so an early arrival or a replay shows all of it', () => {
+  for (const [n, e] of Object.entries(effects)) for (const [, rules] of e.css.matchAll(/\.ro-w(?!\w)[^{]*\{([^}]*)\}/g)) assert.match(rules, /transition:none/, n);
+});
+test('effects that answer the pointer answer ro-on too, so the card around one can switch it on', () => {
+  for (const [n, e] of Object.entries(effects)) if (e.css.includes(':hover')) assert.ok(e.css.includes('.ro-on'), n);
+});
+test('a swing that ends does not start the first one again', () => {
+  const names = [...effects['ro-swing'].css.matchAll(/animation-name:([^}]*)/g)].map((m) => m[1].split(',')[0]);
+  assert.deepEqual(names, ['ro-swing']);
+  assert.ok(!effects['ro-swing'].css.includes('.ro-swing:hover'), 'the still parent takes the pointer, not the part that moves away from it');
+});
 test('every script parses and holds no closing tag', () => {
   const js = jsFor(Object.keys(effects), ['copy', 'scene']);
   new Function(js);
