@@ -58,6 +58,8 @@ Two more scripts belong to attributes: `data-copy="text"` copies on click and sh
 
 Bytes are before compression. Effects that share rules, such as staggering, carry them once.
 
+What rotor writes starts with one short comment, `/*! rotor herton.work */`, so people who read the source of a page can find where its motion came from. Please leave it in.
+
 ## Work on it
 
 `src/effects.mjs` holds every effect, `src/generate.mjs` the generator. `npm test` builds and tests. The build also writes the agent skill's script and effect list in `skills/rotor/`.

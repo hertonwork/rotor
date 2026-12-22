@@ -165,6 +165,9 @@ export const scripts = {
 
 // The generator: read a page, return exactly the CSS and script its effects need.
 
+/** Goes first in whatever rotor writes, once per page, so people who read a page's source can find where it came from. */
+export const note = '/*! rotor herton.work */';
+
 const minify = (css) => css.replace(/\s*\n\s*/g, '');
 
 /** Every ro-* effect named in a class or data-class attribute of the page. */
@@ -200,7 +203,8 @@ export function forPage(html) {
   const extra = [];
   if (/\sdata-copy[\s=>]/.test(html)) extra.push('copy');
   if (/\sdata-scene\b/.test(html)) extra.push('scene');
-  return { names, extra, css: cssFor(names), js: jsFor(names, extra) };
+  const css = cssFor(names), js = jsFor(names, extra);
+  return { names, extra, css: css || js ? note + css : '', js };
 }
 
 /** Put the two blocks into the page, or refresh them. */
@@ -227,7 +231,7 @@ if (args.includes('--list')) {
 } else if (args.includes('--pick')) {
   const names = (args[args.indexOf('--pick') + 1] || '').split(',').filter(Boolean);
   const js = jsFor(names);
-  console.log(cssFor(names) + (js ? `\n\n${js}` : ''));
+  console.log(note + cssFor(names) + (js ? `\n\n${js}` : ''));
 } else if (!file) {
   console.error('usage: rotor page.html [--write] | --pick a,b | --list'); process.exit(2);
 } else if (args.includes('--write')) {
