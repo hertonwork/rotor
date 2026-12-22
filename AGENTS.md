@@ -35,5 +35,5 @@ There is nothing to install: Node 20 or newer is enough.
 - Finished is the default: without JavaScript, in print, or with reduced motion, everything is in place.
 - Commit what the build writes. CI fails when `dist/` or the skill's script is out of date.
 - The skill's script starts no other program and makes no network call.
-- [jeito](https://github.com/LabskAI/jeito) copies `skills/rotor/` from here with its `tools/sync-skills.mjs`. A change
-  to the skill reaches jeito.dev after that sync.
+- [jeito](https://github.com/LabskAI/jeito) still has its own copy, in `rotor/` and `skills/rotor/`, and jeito.dev is
+  built from that one. A change here does not reach the site until it is made there too.

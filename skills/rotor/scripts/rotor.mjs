@@ -7,6 +7,9 @@ import { pathToFileURL } from 'node:url';
 // rotor: one entry per effect. An effect is a class name, the CSS it needs and, for a few, a small script.
 // The finished state is always the default. The `see` script puts `ro-w` (waiting) on things that are still below the
 // screen and takes it off when they arrive, so with no script, or with reduced motion, everything is simply there.
+// Waiting is set at once (`transition:none`) and only the arrival is animated. Otherwise the element drifts towards
+// hidden, and an arrival that comes early, or a replay, has almost nothing left to show.
+// Effects that answer the pointer also answer `ro-on`, so a card can switch on the effect inside it.
 
 const ease = 'cubic-bezier(.2,.8,.2,1)';
 const back = 'cubic-bezier(.3,1.6,.5,1)';
@@ -32,25 +35,25 @@ export const effects = {
     doc: 'giant letters climb up from behind an edge',
     use: '<p class="ro-letters"><span>a</span><span>b</span></p>',
     needs: ['stagger'], js: ['see'],
-    css: `.ro-letters{overflow:clip}.ro-letters>*{display:inline-block;transition:transform .9s ${ease} calc(var(--i,0)*45ms)}@media screen{.ro-w.ro-letters>*{transform:translateY(105%)}}`,
+    css: `.ro-letters{overflow:clip}.ro-letters>*{display:inline-block;transition:transform .9s ${ease} calc(var(--i,0)*45ms)}@media screen{.ro-w.ro-letters>*{transform:translateY(105%);transition:none}}`,
   },
   'ro-show': {
     doc: 'a block fades and slides in when you reach it',
     use: '<div class="ro-show">…</div>',
     js: ['see'],
-    css: `.ro-show{transition:opacity .7s,transform .9s ${ease}}@media screen{.ro-w.ro-show{opacity:0;transform:translateY(28px)}}`,
+    css: `.ro-show{transition:opacity .7s,transform .9s ${ease}}@media screen{.ro-w.ro-show{opacity:0;transform:translateY(min(28px,50%));transition:none}}`,
   },
   'ro-cascade': {
     doc: 'the rows of a list arrive one by one',
     use: '<ul class="ro-cascade"><li>…</li><li>…</li></ul>',
     needs: ['stagger'], js: ['see'],
-    css: `.ro-cascade>*{transition:opacity .5s calc(var(--i,0)*110ms),transform .7s ${ease} calc(var(--i,0)*110ms)}@media screen{.ro-w.ro-cascade>*{opacity:0;transform:translateY(16px)}}`,
+    css: `.ro-cascade>*{transition:opacity .5s calc(var(--i,0)*110ms),transform .7s ${ease} calc(var(--i,0)*110ms)}@media screen{.ro-w.ro-cascade>*{opacity:0;transform:translateY(16px);transition:none}}`,
   },
   'ro-pop': {
     doc: 'a badge or chart label pops out, slightly late',
     use: '<b class="ro-pop">€8.1k</b>',
     js: ['see'],
-    css: `.ro-pop{transition:transform .45s ${back} var(--ro-delay,.5s)}@media screen{.ro-w.ro-pop,.ro-w .ro-pop{transform:scale(0)}}`,
+    css: `.ro-pop{transition:transform .45s ${back} var(--ro-delay,.5s)}@media screen{.ro-w.ro-pop,.ro-w .ro-pop{transform:scale(0);transition:none}}`,
   },
   'ro-tilt': {
     doc: 'a panel lies back in perspective and stands up as you scroll',
@@ -81,25 +84,26 @@ export const effects = {
     doc: 'the columns of a chart grow from the axis in turn',
     use: '<div class="ro-bars"><i style="height:40%"></i>…</div>',
     needs: ['stagger'], js: ['see'],
-    css: `.ro-bars>*{transform-origin:50% 100%;transition:transform .8s ${ease} calc(var(--i,0)*70ms)}@media screen{.ro-w.ro-bars>*{transform:scaleY(0)}}`,
+    css: `.ro-bars>*{transform-origin:50% 100%;transition:transform .8s ${ease} calc(var(--i,0)*70ms)}@media screen{.ro-w.ro-bars>*{transform:scaleY(0);transition:none}}`,
   },
   'ro-draw': {
     doc: 'a line draws itself',
     use: '<svg class="ro-draw"><path pathLength="1" d="…"/></svg>',
     js: ['see'],
-    css: '.ro-draw>path{stroke-dasharray:1;transition:stroke-dashoffset 1.4s ease-in-out}@media screen{.ro-w.ro-draw>path{stroke-dashoffset:1}}',
+    css: '.ro-draw>path{stroke-dasharray:1;transition:stroke-dashoffset 1.4s ease-in-out}@media screen{.ro-w.ro-draw>path{stroke-dashoffset:1;transition:none}}',
   },
   'ro-fill': {
     doc: 'a progress bar fills to its value',
     use: '<b class="ro-fill" style="width:70%"></b>',
     js: ['see'],
-    css: `.ro-fill{transform-origin:0 50%;transition:transform 1.1s ${ease}}@media screen{.ro-w.ro-fill,.ro-w .ro-fill{transform:scaleX(0)}}`,
+    // clipped and not scaled: at zero width inside a clipped track the browser never reports it as seen
+    css: `.ro-fill{clip-path:inset(0);transition:clip-path 1.1s ${ease}}@media screen{.ro-w.ro-fill,.ro-w .ro-fill{clip-path:inset(0 100% 0 0);transition:none}}`,
   },
   'ro-type': {
     doc: 'monospace text types itself, with a caret',
     use: '<code class="ro-type" style="--n:12">npm run make</code>',
     js: ['see'],
-    css: '.ro-type{display:inline-block;overflow:clip;white-space:pre;vertical-align:bottom;box-sizing:content-box;width:calc(var(--n)*1ch);border-right:.12em solid;transition:width calc(var(--n)*48ms) steps(var(--n)) .2s;animation:ro-caret 1s steps(1) 8}@media screen{.ro-w.ro-type,.ro-w .ro-type{width:0}}@keyframes ro-caret{50%{border-color:#0000}}',
+    css: '.ro-type{display:inline-block;overflow:clip;white-space:pre;vertical-align:bottom;box-sizing:content-box;width:calc(var(--n)*1ch);border-right:.12em solid;transition:width calc(var(--n)*48ms) steps(var(--n)) .2s;animation:ro-caret 1s steps(1) 8}@media screen{.ro-w.ro-type,.ro-w .ro-type{width:0;transition:none}}@keyframes ro-caret{50%{border-color:#0000}}',
   },
   'ro-spin': {
     doc: 'a loader turns while work is under way',
@@ -123,19 +127,19 @@ export const effects = {
     css: '.ro-nav{position:sticky;top:0;z-index:9;color:var(--ro-nav-ink,var(--ink));background:var(--ro-nav,var(--bg));transition:background .35s,color .35s}',
   },
   'ro-swing': {
-    doc: 'something hanging from a peg swings, then settles',
-    use: '<div class="ro-swing">…</div>',
-    css: '.ro-swing{transform-origin:50% 0;animation:ro-swing 2.6s ease-out both}.ro-swing:hover,:focus-visible>.ro-swing{animation-name:ro-swing-again}@keyframes ro-swing{0%{transform:rotate(7deg)}20%{transform:rotate(-5deg)}40%{transform:rotate(3.2deg)}60%{transform:rotate(-1.8deg)}80%{transform:rotate(.7deg)}to{transform:none}}@keyframes ro-swing-again{15%{transform:rotate(-5deg)}35%{transform:rotate(3.6deg)}55%{transform:rotate(-2.2deg)}78%{transform:rotate(1deg)}}',
+    doc: 'something hanging from a peg swings, then settles; it swings again when the pointer reaches its parent, the peg',
+    use: '<div><div class="ro-swing">…</div></div>',
+    css: '.ro-swing{transform-origin:50% 0;animation:ro-swing 2.6s ease-out both}:is(:hover,:focus-visible)>.ro-swing,.ro-swing.ro-on{animation-name:ro-swing,ro-swing-again}@keyframes ro-swing{0%{transform:rotate(7deg)}20%{transform:rotate(-5deg)}40%{transform:rotate(3.2deg)}60%{transform:rotate(-1.8deg)}80%{transform:rotate(.7deg)}to{transform:none}}@keyframes ro-swing-again{15%{transform:rotate(-5deg)}35%{transform:rotate(3.6deg)}55%{transform:rotate(-2.2deg)}78%{transform:rotate(1deg)}}',
   },
   'ro-arrow': {
     doc: "a button's arrow leans forward on hover",
     use: '<a class="ro-arrow">Go <span>→</span></a>',
-    css: `.ro-arrow>:last-child{display:inline-block;transition:transform .25s ${ease}}.ro-arrow:is(:hover,:focus-visible)>:last-child{transform:translateX(.25em)}`,
+    css: `.ro-arrow>:last-child{display:inline-block;transition:transform .25s ${ease}}.ro-arrow:is(:hover,:focus-visible,.ro-on)>:last-child{transform:translateX(.25em)}`,
   },
   'ro-line': {
     doc: "a link's underline runs across on hover",
     use: '<a class="ro-line" href="…">Docs</a>',
-    css: `.ro-line{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .3s ${ease}}.ro-line:is(:hover,:focus-visible){background-size:100% 2px}`,
+    css: `.ro-line{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .3s ${ease}}.ro-line:is(:hover,:focus-visible,.ro-on){background-size:100% 2px}`,
   },
 };
 
