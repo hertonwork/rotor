@@ -21,19 +21,28 @@ npx skills add hertonwork/rotor
 | `skills/rotor/SKILL.md` | the agent skill | yes, outside the `effects` markers |
 | `skills/rotor/scripts/rotor.mjs` | the whole generator in one file, for the skill | no, `npm run build` |
 | the effects table in `README.md` | | no, `npm run build` |
+| `docs/index.template.html` | the site. `docs/build-page.mjs` fills its `{{slots}}` and writes `index.html` | yes, never `index.html` directly |
+| `docs/parts.mjs` | the samples in the drawer, one for each effect. A new effect without one stops the build | yes |
+| `docs/page.js` | the live parts: the clock's hand, the timetable, the drawer, the switch | yes |
+| `docs/house.mjs` | the rail, the footer, the four drawings and the colors. The same file in minim, sscss, rotor and solos: change it in one, copy it to the others | yes |
+| `docs/sscss.mjs` | sscss' generator, copied from `skills/sscss/scripts/sscss.mjs` in hertonwork/sscss | no |
+| `docs/og.mjs` | renders `docs/og.png`, the picture a link to the site shows (Playwright) | yes |
 
 ```sh
-npm run build   # dist/, the skill's script, and the effect lists in README.md and SKILL.md
-npm test        # builds, then runs the tests
+npm run build          # dist/, the skill's script, the effect lists in README.md and SKILL.md, and the site
+npm test               # builds, then runs the tests
+npm run test:browser   # uses the site in a browser (npm i --no-save playwright && npx playwright install chromium); BROWSER=firefox or webkit too
 ```
 
-There is nothing to install: Node 20 or newer is enough.
+There is nothing to install for the build and the tests: Node 20 or newer is enough.
 
 ## Rules
 
 - No dependencies.
 - Finished is the default: without JavaScript, in print, or with reduced motion, everything is in place.
-- Commit what the build writes. CI fails when `dist/` or the skill's script is out of date.
+- Commit what the build writes. CI fails when `dist/`, the skill's script or `index.html` is out of date.
+- The clock turns real effects: the page puts them back to waiting, lets them go and stops them, and the hand sets their
+  time. The timetable is read from the browser's own animations. Never fake either one.
 - The skill's script starts no other program and makes no network call.
-- [jeito](https://github.com/LabskAI/jeito) still has its own copy, in `rotor/` and `skills/rotor/`, and jeito.dev is
-  built from that one. A change here does not reach the site until it is made there too.
+- [jeito](https://github.com/LabskAI/jeito) carries a copy of the skill (`node tools/sync-skills.mjs rotor` there brings
+  the newest), and the sites of minim, sscss and solos carry the generator. A change here reaches them when it is copied.

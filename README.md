@@ -2,7 +2,12 @@
 
 Motion for web pages. One class per effect, and a page carries only the effects it uses.
 
-Written as the third piece beside [minim](https://github.com/hertonwork/minim) and [sscss](https://github.com/hertonwork/sscss), and it works on any page without them. No dependencies. You can see it at work on [jeito.dev](https://jeito.dev/).
+<p align="center">
+  <a href="https://rotor.herton.work/"><img src="docs/demo.gif" width="720" alt="The site: a hand turns the clock, and a small bakery page follows it. Words rise, the bread steams, the bars grow, forwards and backwards, while a timetable shows when each effect starts and stops."></a>
+  <br><sub><a href="https://rotor.herton.work/">rotor.herton.work</a>: turn the hand of the clock and watch the effects, then pick the ones you want.</sub>
+</p>
+
+Written as the third piece beside [minim](https://github.com/hertonwork/minim) and [sscss](https://github.com/hertonwork/sscss), and it works on any page without them. No dependencies. [jeito.dev](https://jeito.dev/) moves with it too.
 
 **Draft.** Not on npm yet. Clone this repository and use it from here, or give an agent the skill: `npx skills add hertonwork/rotor`.
 
@@ -24,6 +29,7 @@ With a bundler, import single files instead: `dist/ro-tilt.css`, `dist/ro-bars.c
 - **Finished is the default.** Without JavaScript, in print, or for someone who asks for less motion, everything is in place.
 - **Most effects are CSS only.** Those marked `see` share one small script that holds them until they scroll into view.
 - **One thing takes the pointer.** `ro-flip`, `ro-arrow` and `ro-line` answer hover and keyboard focus on themselves, `ro-swing` on its parent, which keeps still. To play one from a larger card, turn `ro-on` on and off from the card.
+- **Parts the browser skips wait too.** An effect inside `content-visibility:auto` holds until its part is laid out and reached.
 - **Older browsers lose the movement, never the content.** `ro-tilt`, `ro-flood` and the sliding pill in `ro-tabs` need scroll timelines or anchor positioning.
 
 ## Effects
@@ -62,6 +68,6 @@ What rotor writes starts with one short comment, `/*! rotor herton.work */`, so 
 
 ## Work on it
 
-`src/effects.mjs` holds every effect, `src/generate.mjs` the generator. `npm test` builds and tests. The build also writes the agent skill's script and effect list in `skills/rotor/`.
+`src/effects.mjs` holds every effect, `src/generate.mjs` the generator. `npm test` builds and tests. The build also writes the agent skill's script and effect list in `skills/rotor/`, and the site: `index.html`, from `docs/`. `npm run test:browser` uses the site the way a visitor does and needs Playwright.
 
 By Herton Fontineli. MIT. The set of effects was chosen after studying [tasteskill.dev](https://www.tasteskill.dev), and the code is original.
