@@ -63,6 +63,8 @@ try {
   await page.click('#none'); await page.waitForTimeout(500); check('drawer: put them back', !(await page.locator('#code').isVisible()) && !(await page.locator('#bench').isVisible()));
   await page.click('.play[aria-label="Play ro-swap"]'); check('drawer: touching a part plays it', await page.evaluate(() => document.querySelector('[data-part="ro-swap"] .ro-swap').classList.contains('ro-on')));
 
+  await page.focus('#time'); await page.keyboard.press('Home');   // the hand left at the start, with the words still on their way
+  check('clock: back at the start, the words are not there yet', (await now(page)) === 0 && (await lift(page))[3] > 20);
   await page.click('#stop'); await page.waitForTimeout(1200);   // what was already on its way arrives
   check('stopped: nothing moves and nothing is missing', (await moving(page)) === 0 && await page.evaluate(() => [...document.querySelectorAll('.s-h span')].every((e) => getComputedStyle(e).transform === 'none' || new DOMMatrix(getComputedStyle(e).transform).isIdentity)) && /nothing is missing/.test(await page.textContent('#missing')));
   await page.click('#stop'); await page.click('#play'); await page.waitForTimeout(500);

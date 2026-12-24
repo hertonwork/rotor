@@ -96,5 +96,5 @@ $('stop').onclick = () => {
   const on = root.classList.toggle('still'), at = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
   $('stop').setAttribute('aria-pressed', on); $('stop').textContent = on ? 'Start it again' : 'Stop the clock';
   $('missing').textContent = on ? `Stopped at ${at}. Nothing on this page moves now, and nothing is missing.` : '';
-  stop(); wind(); show(END); tick();
+  stop(); show(END); wind(); show(END); tick();   // first everything arrives, wherever the hand had left it
 };
