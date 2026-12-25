@@ -381,7 +381,7 @@ $('stop').onclick = () => {
 const on = root.classList.toggle('still'), at = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 $('stop').setAttribute('aria-pressed', on); $('stop').textContent = on ? 'Start it again' : 'Stop the clock';
 $('missing').textContent = on ? `Stopped at ${at}. Nothing on this page moves now, and nothing is missing.` : '';
-stop(); wind(); show(END); tick();
+stop(); show(END); wind(); show(END); tick();
 };</script>
 <script data-rotor>matchMedia("(prefers-reduced-motion:reduce)").matches||(o=>{for(const e of document.querySelectorAll(".ro-letters:not([data-at]),.ro-show:not([data-at]),.ro-cascade:not([data-at]),.ro-pop:not([data-at]),.ro-bars:not([data-at]),.ro-draw:not([data-at]),.ro-fill:not([data-at]),.ro-type:not([data-at])"))o.observe(e)})(new IntersectionObserver((r,o)=>{for(const{target:e,isIntersecting:v,boundingClientRect:b}of r)v?(e.classList.remove("ro-w"),o.unobserve(e)):(b.top>0||!b.height)&&e.classList.add("ro-w")},{rootMargin:"0px 0px -24px"}));(n=>{const o=new IntersectionObserver(r=>{for(const x of r)if(x.isIntersecting)n.dataset.tone=x.target.dataset.tone},{rootMargin:"-32px 0px -94%"});for(const s of document.querySelectorAll("section[data-tone],footer[data-tone]"))o.observe(s)})(document.querySelector(".ro-nav"));addEventListener("click",async e=>{const b=e.target.closest?.("[data-copy]");if(b)try{await navigator.clipboard.writeText(b.dataset.copy||document.querySelector(b.dataset.from).textContent);const c=b.querySelector(".ro-swap")||b;c.classList.add("ro-on");setTimeout(()=>c.classList.remove("ro-on"),1600)}catch{}})</script>
 </body>
