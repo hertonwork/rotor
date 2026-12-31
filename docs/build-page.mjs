@@ -1,5 +1,5 @@
 // Builds index.html, the site, from docs/index.template.html. The template leaves {{slots}} open and this file fills them:
-//   the rail, the footer, the four drawings and the shared rules   docs/house.mjs, the same file in minim, sscss, rotor and solos
+//   the rail, the footer, the five drawings and the shared rules   docs/house.mjs, the same file in minim, sscss, rotor, solos and radar
 //   the CSS                                                        rotor itself, and sscss (docs/sscss.mjs, copied from hertonwork/sscss)
 //   the drawer                                                     docs/parts.mjs, with what each effect does and weighs
 //   the live parts                                                 docs/page.js, with rotor's generator in front of it

@@ -24,7 +24,7 @@ npx skills add hertonwork/rotor
 | `docs/index.template.html` | the site. `docs/build-page.mjs` fills its `{{slots}}` and writes `index.html` | yes, never `index.html` directly |
 | `docs/parts.mjs` | the samples in the drawer, one for each effect. A new effect without one stops the build | yes |
 | `docs/page.js` | the live parts: the clock's hand, the timetable, the drawer, the switch | yes |
-| `docs/house.mjs` | the rail, the footer, the four drawings and the colors. The same file in minim, sscss, rotor and solos: change it in one, copy it to the others | yes |
+| `docs/house.mjs` | the rail, the footer, the five drawings and the colors. The same file in minim, sscss, rotor, solos and radar: change it in one, copy it to the others | yes |
 | `docs/sscss.mjs` | sscss' generator, copied from `skills/sscss/scripts/sscss.mjs` in hertonwork/sscss | no |
 | `docs/og.mjs` | renders `docs/og.png`, the picture a link to the site shows (Playwright) | yes |
 
