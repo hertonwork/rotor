@@ -36,7 +36,7 @@ test('site: the switch that stops the page uses the rule for reduced motion', ()
   const rule = html.match(/\.still \*,\.still ::before,\.still ::after(\{[^}]*\})/)[1];
   assert.ok(cssFor(['ro-pop']).includes(`@media(prefers-reduced-motion:reduce){*,::before,::after${rule}}`));
 });
-test('site: text can be read by day and by night, and the rail leads to the other three', () => {
+test('site: text can be read by day and by night, and the rail leads to the other four', () => {
   for (const [when, c] of Object.entries(palette('rotor')))
     for (const [ink, on] of [['key', 'wall'], ['ink', 'bg'], ['ink', 'sf'], ['mut', 'bg'], ['mut', 'sf']]) assert.ok(ratio(c[ink], c[on]) >= 4.5, `${when}: ${ink} on ${on} is ${ratio(c[ink], c[on]).toFixed(2)}`);
   for (const p of projects) if (p.name !== 'rotor') assert.ok(html.includes(`href="${p.url}"`), p.name);
